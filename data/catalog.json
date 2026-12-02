@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "updated": "2026-12-02",
+  "contact": { "email": "", "youtube": "", "facebook": "", "instagram": "", "tiktok": "" },
+  "stages": [
+    { "id": "prep",  "ar": "إعدادي",   "en": "Prep" },
+    { "id": "sec",   "ar": "ثانوي",    "en": "Secondary" },
+    { "id": "bacc",  "ar": "بكالوريا", "en": "Baccalaureate" },
+    { "id": "uni",   "ar": "جامعة",    "en": "University" }
+  ],
+  "subjects": [
+    { "id": "physics", "ar": "فيزياء",  "en": "Physics" },
+    { "id": "biology", "ar": "أحياء",   "en": "Biology" },
+    { "id": "statics", "ar": "استاتيكا", "en": "Statics" }
+  ],
+  "types": [
+    { "id": "lessons", "ar": "دروس",   "en": "Lessons" },
+    { "id": "labs",    "ar": "معامل",  "en": "Labs" },
+    { "id": "games",   "ar": "ألعاب",  "en": "Games" },
+    { "id": "quiz",    "ar": "أسئلة",  "en": "Practice" }
+  ],
+  "items": [
+    {
+      "id": "comnt-physics",
+      "status": "live",
+      "access": "free",
+      "url": "https://comnt-physics.vercel.app/",
+      "subject": "physics",
+      "stage": "bacc",
+      "lang": "ar",
+      "color": "sky",
+      "art": "projectile",
+      "title":    { "ar": "فيزياء كومنت", "en": "Comnt Physics" },
+      "level":    { "ar": "تانية ثانوي · البكالوريا", "en": "Grade 11 · Egyptian Baccalaureate" },
+      "unit":     { "ar": "الفصل الأول", "en": "Chapter 1" },
+      "blurb":    { "ar": "المتجهات والمقذوفات وعزم القوة والاتزان وكمية الحركة، بشرح بالعامية وتجارب تتحرك قدامك.", "en": "Vectors, projectiles, torque, equilibrium and momentum, explained in Egyptian Arabic with experiments you can move." },
+      "types": ["lessons", "games", "quiz"],
+      "stats": [
+        { "n": 8, "ar": "دروس",  "en": "lessons" },
+        { "n": 9, "ar": "ألعاب", "en": "games" }
+      ]
+    },
+    {
+      "id": "comnt-bio",
+      "status": "live",
+      "access": "free",
+      "url": "https://comnt-bio.vercel.app/",
+      "subject": "biology",
+      "stage": "sec",
+      "lang": "ar",
+      "color": "mint",
+      "art": "bone",
+      "title":    { "ar": "Comnt Bio", "en": "Comnt Bio" },
+      "level":    { "ar": "تالتة ثانوي · ثانوية عامة", "en": "Grade 12 · Thanaweya Amma" },
+      "unit":     { "ar": "الفصل الأول: الدعامة والحركة", "en": "Chapter 1: Support & Movement" },
+      "blurb":    { "ar": "معامل افتراضية وخرايط ذهنية وفلاش كاردز وألعاب، ومصطلحات الامتحان بالإنجليزي ونطقها.", "en": "Virtual labs, mind maps, flashcards and games, with English exam terms and how to say them." },
+      "types": ["lessons", "labs", "games", "quiz"],
+      "stats": [
+        { "n": 29, "ar": "معمل",  "en": "labs" },
+        { "n": 7,  "ar": "ألعاب", "en": "games" }
+      ]
+    },
+    {
+      "id": "comnt-statics",
+      "status": "live",
+      "access": "free",
+      "url": "https://comnt-statics.vercel.app/",
+      "subject": "statics",
+      "stage": "uni",
+      "lang": "en",
+      "color": "salmon",
+      "art": "truss",
+      "title":    { "ar": "Trusses Lab", "en": "Trusses Lab" },
+      "level":    { "ar": "إعدادي هندسة · Statics", "en": "First-year Engineering · Statics" },
+      "unit":     { "ar": "Trusses (Hibbeler Ch. 6)", "en": "Trusses (Hibbeler Ch. 6)" },
+      "blurb":    { "ar": "ابني الـ truss بإيدك، اقطع الـ section، ولاقي الـ zero-force members. الواجهة إنجليزي والشرح بالعامية.", "en": "Build a truss, cut a section and hunt zero-force members. English UI, explanations in Egyptian Arabic." },
+      "types": ["lessons", "labs", "games", "quiz"],
+      "stats": [
+        { "n": 6, "ar": "دروس",  "en": "lessons" },
+        { "n": 3, "ar": "معامل", "en": "labs" },
+        { "n": 4, "ar": "ألعاب", "en": "games" }
+      ]
+    },
+    {
+      "id": "physics-3sec",
+      "status": "soon",
+      "access": "free",
+      "url": "",
+      "subject": "physics",
+      "stage": "sec",
+      "lang": "ar",
+      "color": "navy",
+      "art": "circuit",
+      "title":    { "ar": "فيزياء تالتة ثانوي", "en": "Physics · Grade 12" },
+      "level":    { "ar": "ثانوية عامة", "en": "Thanaweya Amma" },
+      "unit":     { "ar": "الكهربية", "en": "Electricity" },
+      "blurb":    { "ar": "التيار والمقاومة والدواير الكهربية، بنفس طريقة Comnt.", "en": "Current, resistance and circuits, the Comnt way." },
+      "types": ["lessons", "labs"],
+      "stats": []
+    },
+    {
+      "id": "statics-frames",
+      "status": "soon",
+      "access": "free",
+      "url": "",
+      "subject": "statics",
+      "stage": "uni",
+      "lang": "en",
+      "color": "cream",
+      "art": "frame",
+      "title":    { "ar": "Frames & Machines", "en": "Frames & Machines" },
+      "level":    { "ar": "إعدادي هندسة · Statics", "en": "First-year Engineering · Statics" },
+      "unit":     { "ar": "Hibbeler Ch. 6", "en": "Hibbeler Ch. 6" },
+      "blurb":    { "ar": "الجزء اللي بعد الـ trusses: الـ frames والماكينات.", "en": "What comes after trusses: frames and machines." },
+      "types": ["lessons", "labs"],
+      "stats": []
+    }
+  ]
+}

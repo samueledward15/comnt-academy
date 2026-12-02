@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>كومنت أكاديمي · Comnt Academy</title>
+  <meta name="description" content="دروس ومعامل وألعاب تفاعلية في مكان واحد، بالعامية المصرية ومجانًا. فيزياء، أحياء، واستاتيكا.">
+  <meta name="theme-color" content="#FFFBF3">
+  <meta property="og:title" content="كومنت أكاديمي · Comnt Academy">
+  <meta property="og:description" content="اتعلّم بإيدك، مش بعينك بس. دروس ومعامل وألعاب تفاعلية مجانًا.">
+  <meta property="og:image" content="icons/icon-512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Comnt">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/hub.css">
+  <script>
+    // Apply saved theme/language before first paint (no flash)
+    try {
+      var p = JSON.parse(localStorage.getItem('comnt-hub:prefs') || '{}');
+      if (p.theme) document.documentElement.dataset.theme = p.theme;
+      if (p.lang === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#app" data-i18n="skip">تخطّى للمحتوى</a>
+  <header class="topbar">
+    <div class="topbar__in">
+      <a class="brand" href="#/" aria-label="Comnt Academy">
+        <img id="logo" src="assets/logo/comnt-logo-animated.svg" alt="Comnt Academy" width="170" height="45">
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="#/" data-nav="home" data-i18n="nav.home">الرئيسية</a>
+        <a href="#/explore" data-nav="explore" data-i18n="nav.explore">استكشف</a>
+        <a href="#/shelf" data-nav="shelf" data-i18n="nav.shelf">رفّي</a>
+        <a href="#/about" data-nav="about" data-i18n="nav.about">عن Comnt</a>
+      </nav>
+      <span class="spacer"></span>
+      <button class="langbtn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button class="iconbtn" id="themeBtn" type="button" data-i18n-aria="theme" aria-label="الوضع الليلي">
+        <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <nav class="bottomnav" aria-label="Main">
+    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg><span data-i18n="nav.home">الرئيسية</span></a>
+    <a href="#/explore" data-nav="explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span data-i18n="nav.explore">استكشف</span></a>
+    <a href="#/shelf" data-nav="shelf"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V6h3v14M11 20V4h3v16M16.5 20l-1.5-12 3-.5 1.5 12.5"/></svg><span data-i18n="nav.shelf">رفّي</span></a>
+    <a href="#/about" data-nav="about"><svg viewBox="0 0 24 24"><path d="M5 18.5 4 21l3.2-1.4A9 9 0 1 0 5 18.5z"/><circle cx="8.5" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="15.5" cy="12" r=".6"/></svg><span data-i18n="nav.about">عن Comnt</span></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

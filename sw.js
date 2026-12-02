@@ -1,0 +1,26 @@
+// Comnt Hub service worker: shell cached for offline, data network-first.
+const V = 'comnt-hub-v1';
+const SHELL = ['./', 'index.html', 'css/hub.css', 'js/app.js', 'js/art.js', 'manifest.webmanifest',
+  'data/catalog.json', 'data/khamseena.json',
+  'assets/logo/comnt-logo-animated.svg', 'assets/logo/comnt-logo-animated-reverse.svg',
+  'assets/mint/wave.svg', 'assets/mint/tea.svg', 'assets/mint/think.svg', 'assets/mint/explain.svg',
+  'icons/favicon.svg', 'icons/icon-192.png'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET') return;
+  const isData = u.origin === location.origin && u.pathname.includes('/data/');
+  const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+  if (u.origin !== location.origin && !isFont) return; // apps open on their own origins
+  if (isData || e.request.mode === 'navigate') {
+    // network-first: new apps in the catalog show up immediately when online
+    e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(V).then(x => x.put(e.request, c)); return r; })
+      .catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+    if (res.ok || res.type === 'opaque') { const c = res.clone(); caches.open(V).then(x => x.put(e.request, c)); }
+    return res;
+  })));
+});

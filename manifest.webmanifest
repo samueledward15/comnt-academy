@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "كومنت أكاديمي · Comnt Academy",
+  "short_name": "Comnt",
+  "description": "دروس ومعامل وألعاب تفاعلية في مكان واحد، بالعامية ومجانًا.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFBF3",
+  "theme_color": "#FFFBF3",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "استكشف", "url": "/#/explore" },
+    { "name": "رفّي", "url": "/#/shelf" }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  { "s": "physics", "ar": "ضوء الشمس بياخد حوالي 8 دقايق و20 ثانية لحد ما يوصل الأرض. يعني الشمس اللي بتشوفها دلوقتي هي شمس من 8 دقايق!", "en": "Sunlight takes about 8 minutes 20 seconds to reach Earth, so the Sun you see is 8 minutes old." },
+  { "s": "biology", "ar": "جسم الإنسان البالغ فيه 206 عظمة، لكن المولود بيتولد بحوالي 270 جزء عظمي بيلتحموا مع بعض وهو بيكبر.", "en": "An adult has 206 bones, but a newborn has about 270 bony parts that fuse as it grows." },
+  { "s": "biology", "ar": "أصغر عظمة في جسمك هي الركاب (stapes) جوه ودنك، حجمها حوالي 3 مللي.", "en": "The smallest bone in your body is the stapes in your ear, about 3 mm long." },
+  { "s": "physics", "ar": "لو رميت كورة أفقي وسبت كورة تانية تقع من نفس الارتفاع في نفس اللحظة، الاتنين هيوصلوا الأرض مع بعض (لو أهملنا مقاومة الهوا).", "en": "Throw one ball sideways and drop another from the same height: both land together (ignoring air resistance)." },
+  { "s": "statics", "ar": "المثلث هو أبسط شكل مايتغيرش شكله حتى لو مفاصله pins. وده السر اللي مخلي كل الـ trusses معمولة من مثلثات.", "en": "A triangle is the simplest shape that keeps its shape even with pinned joints. That is why trusses are made of triangles." },
+  { "s": "statics", "ar": "برج إيفل معمول من حوالي 18,000 قطعة حديد، وهو في الآخر truss عملاق.", "en": "The Eiffel Tower is made of about 18,000 iron parts, and it is basically a giant truss." },
+  { "s": "biology", "ar": "العضلة بتشد بس، عمرها ما بتزق. عشان كده العضلات بتشتغل أزواج: واحدة تثني والتانية تفرد.", "en": "Muscles can only pull, never push, so they work in pairs: one bends, the other straightens." },
+  { "s": "physics", "ar": "لو طوّلت ذراع مفتاح العجل للضعف، العزم بيتضاعف بنفس قوة إيدك: τ = F × d.", "en": "Double the length of a wrench and the torque doubles for the same push: τ = F × d." },
+  { "s": "biology", "ar": "عظمة الفخذ (femur) هي أطول وأقوى عظمة في جسمك.", "en": "The femur is the longest and strongest bone in your body." },
+  { "s": "physics", "ar": "كمية الحركة p = m v. عشان كده عربية نقل ماشية ببطء ممكن يكون عندها momentum أكبر من عربية ملاكي مسرعة.", "en": "Momentum is p = m v, so a slow truck can have more momentum than a fast car." },
+  { "s": "biology", "ar": "النبات بيقف من غير هيكل عظمي بسبب ضغط المية جوه الخلايا (turgor) ومادة اللجنين اللي في الخشب.", "en": "Plants stand without a skeleton thanks to water pressure in their cells (turgor) and lignin in wood." },
+  { "s": "physics", "ar": "سنة 1971 على سطح القمر، رائد الفضاء David Scott ساب ريشة وشاكوش في نفس اللحظة... ووقعوا مع بعض بالظبط.", "en": "On the Moon in 1971, astronaut David Scott dropped a feather and a hammer together, and they landed at the same time." },
+  { "s": "statics", "ar": "الـ zero-force member مش معناها إنها ملهاش لازمة: بتسند الـ members التانية من الالتواء (buckling)، وبتشيل حمل لو الحمل اتغيّر.", "en": "A zero-force member is not useless: it braces other members against buckling and carries load if the loading changes." },
+  { "s": "physics", "ar": "مفيش ماكينة حقيقية كفاءتها 100%، لأن جزء من الطاقة دايمًا بيضيع حرارة بسبب الاحتكاك.", "en": "No real machine is 100% efficient, because some energy is always lost as heat through friction." }
+]
