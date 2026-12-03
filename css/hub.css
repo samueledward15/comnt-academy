@@ -61,6 +61,7 @@ p { margin: 0; }
 .langbtn { height: 44px; min-width: 52px; padding: 0 12px; border-radius: var(--radius-pill); border: 3px solid var(--outline); background: var(--surface-raised); cursor: pointer; font: 800 15px/1 var(--font-body); color: var(--ink); flex: none; }
 .langbtn:lang(ar), [lang="en"] .langbtn { font-family: var(--font-arabic); }
 main { max-width: 1180px; margin: 0 auto; padding: 26px 18px 60px; outline: none; }
+main:focus, main:focus-visible { outline: none; }
 .bottomnav { display: none; }
 @media (max-width: 860px) {
   .topnav { display: none; }

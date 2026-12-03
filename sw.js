@@ -1,5 +1,5 @@
 // Comnt Hub service worker: shell cached for offline, data network-first.
-const V = 'comnt-hub-v1';
+const V = 'comnt-hub-v2';
 const SHELL = ['./', 'index.html', 'css/hub.css', 'js/app.js', 'js/art.js', 'manifest.webmanifest',
   'data/catalog.json', 'data/khamseena.json',
   'assets/logo/comnt-logo-animated.svg', 'assets/logo/comnt-logo-animated-reverse.svg',
