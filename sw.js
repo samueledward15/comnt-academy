@@ -1,5 +1,5 @@
-// Comnt Hub service worker: shell cached for offline, data network-first.
-const V = 'comnt-hub-v2';
+// Comnt Hub service worker: network-first for the site (always fresh), cache-first for fonts; works offline.
+const V = 'comnt-hub-v3';
 const SHELL = ['./', 'index.html', 'css/hub.css', 'js/app.js', 'js/art.js', 'manifest.webmanifest',
   'data/catalog.json', 'data/khamseena.json',
   'assets/logo/comnt-logo-animated.svg', 'assets/logo/comnt-logo-animated-reverse.svg',
@@ -10,11 +10,10 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  const isData = u.origin === location.origin && u.pathname.includes('/data/');
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if (u.origin !== location.origin && !isFont) return; // apps open on their own origins
-  if (isData || e.request.mode === 'navigate') {
-    // network-first: new apps in the catalog show up immediately when online
+  if (!isFont) {
+    // same-origin: network-first, so every deploy shows up right away; cache is the offline fallback
     e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(V).then(x => x.put(e.request, c)); return r; })
       .catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
     return;
