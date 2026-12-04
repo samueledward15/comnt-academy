@@ -121,6 +121,7 @@ html.cn-has-bar #cn-fab { bottom: calc(var(--cn-bar-h) + 30px + env(safe-area-in
   .cn-crumbs .cn-mid { display: none; }
   .cn-crumbs a, .cn-crumbs span[aria-current] { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .cn-crumbs a { flex: 0 1 auto; max-width: 45%; }
+  .cn-crumbs a.cn-back { flex: none; max-width: none; }
   .cn-crumbs span[aria-current] { flex: 1 1 auto; }
   .cn-back { width: 34px; height: 34px; }
   .cn-stephead { padding-block: 4px 10px; gap: 10px; }

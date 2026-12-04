@@ -83,20 +83,20 @@
     },
     {
       "id": "physics-3sec",
-      "status": "soon",
+      "status": "live",
       "access": "free",
-      "url": "",
+      "url": "https://comnt-physics-g12.vercel.app/",
       "subject": "physics",
       "stage": "sec",
-      "lang": "ar",
+      "lang": "en",
       "color": "navy",
       "art": "circuit",
       "title":    { "ar": "فيزياء تالتة ثانوي", "en": "Physics · Grade 12" },
-      "level":    { "ar": "ثانوية عامة", "en": "Thanaweya Amma" },
-      "unit":     { "ar": "الكهربية", "en": "Electricity" },
-      "blurb":    { "ar": "التيار والمقاومة والدواير الكهربية، بنفس طريقة Comnt.", "en": "Current, resistance and circuits, the Comnt way." },
-      "types": ["lessons", "labs"],
-      "stats": []
+      "level":    { "ar": "ثانوية عامة · لغات", "en": "Thanaweya Amma · Languages" },
+      "unit":     { "ar": "الفصل التاني · التأثير المغناطيسي للتيار", "en": "Ch 2 · Magnetic Effect of Current" },
+      "blurb":    { "ar": "المجال حوالين السلك والملف، القوة والعزم، وأجهزة القياس. الأسئلة بالإنجليزي والشرح بالعامية.", "en": "Fields of wires and coils, force and torque, and measuring instruments. Questions in English, explained in Egyptian Arabic." },
+      "types": ["lessons", "labs", "quiz"],
+      "stats": [{ "n": 4, "ar": "دروس", "en": "lessons" }, { "n": 4, "ar": "معامل", "en": "labs" }]
     },
     {
       "id": "statics-frames",
