@@ -15,7 +15,6 @@ export const ART = {
     <path d="M155 50v44" ${st} fill="none"/><path d="M148 86l7 9 7-9" ${st} fill="none"/>
     <text x="212" y="44" font-family="DM Sans" font-weight="800" font-size="16" fill="${N}">vx</text>
     <text x="163" y="102" font-family="DM Sans" font-weight="800" font-size="16" fill="${N}">vy</text>
-    <circle cx="262" cy="34" r="16" fill="${P}" ${st}/>
   </svg>`,
 
   // Bone with joint ends
@@ -24,7 +23,7 @@ export const ART = {
       <path d="M92 64a20 20 0 1 1 8-28 20 20 0 1 1 26 24l68 0a20 20 0 1 1 26-24 20 20 0 1 1 8 28 20 20 0 1 1-8 30 20 20 0 1 1-26 4l-68 0a20 20 0 1 1-26-4 20 20 0 1 1-8-30z" fill="${P}" ${st}/>
       <path d="M132 72h56" ${st} fill="none" opacity=".35"/>
     </g>
-    <circle cx="270" cy="38" r="10" fill="${C}" ${st}/><circle cx="48" cy="122" r="7" fill="${C}" ${st}/>
+    <circle cx="48" cy="122" r="7" fill="${C}" ${st}/>
   </svg>`,
 
   // Pratt truss on two supports, with load arrow
