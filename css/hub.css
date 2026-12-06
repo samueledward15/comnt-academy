@@ -247,7 +247,7 @@ main:focus, main:focus-visible { outline: none; }
 /* ---------- Footer ---------- */
 .footer { border-top: 3px solid var(--outline); margin-top: 30px; padding: 32px 18px 40px; background: var(--surface-card); }
 .footer__in { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-.footer img { height: 38px; }
+.footer img { height: 38px; width: auto; max-width: none; display: block; }
 .footer p { font-size: 14.5px; color: var(--ink-muted); }
 .footer .row a { font-weight: 700; }
 

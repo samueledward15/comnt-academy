@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
   "contact": { "email": "", "youtube": "", "facebook": "", "instagram": "", "tiktok": "" },
   "stages": [
     { "id": "prep",  "ar": "إعدادي",   "en": "Prep" },
@@ -71,7 +71,7 @@
       "color": "salmon",
       "art": "truss",
       "title":    { "ar": "Trusses Lab", "en": "Trusses Lab" },
-      "level":    { "ar": "إعدادي هندسة · Statics", "en": "First-year Engineering · Statics" },
+      "level":    { "ar": "إعدادي هندسة", "en": "First-year Engineering" },
       "unit":     { "ar": "Trusses (Hibbeler Ch. 6)", "en": "Trusses (Hibbeler Ch. 6)" },
       "blurb":    { "ar": "ابني الـ truss بإيدك، اقطع الـ section، ولاقي الـ zero-force members. الواجهة إنجليزي والشرح بالعامية.", "en": "Build a truss, cut a section and hunt zero-force members. English UI, explanations in Egyptian Arabic." },
       "types": ["lessons", "labs", "games", "quiz"],
@@ -109,7 +109,7 @@
       "color": "cream",
       "art": "frame",
       "title":    { "ar": "Frames & Machines", "en": "Frames & Machines" },
-      "level":    { "ar": "إعدادي هندسة · Statics", "en": "First-year Engineering · Statics" },
+      "level":    { "ar": "إعدادي هندسة", "en": "First-year Engineering" },
       "unit":     { "ar": "Hibbeler Ch. 6", "en": "Hibbeler Ch. 6" },
       "blurb":    { "ar": "الجزء اللي بعد الـ trusses: الـ frames والماكينات.", "en": "What comes after trusses: frames and machines." },
       "types": ["lessons", "labs"],

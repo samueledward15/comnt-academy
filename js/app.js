@@ -2,6 +2,9 @@
 // Add a new app = add one item to data/catalog.json. Nothing else.
 import { ART, STAGE_ICON, STAGE_BG, GLASS } from './art.js';
 
+// Arabic counted noun: 3–10 take the plural, 1–2 and 11+ the singular.
+const arCount = (n, one, many) => (n >= 3 && n <= 10 ? many : one);
+
 // ---------- Strings (Arabic default, English toggle) ----------
 const T = {
   ar: {
@@ -12,7 +15,7 @@ const T = {
     'hero.lead': 'دروس ومعامل وألعاب تفاعلية في مكان واحد. شرح بالعامية المصرية، وتجارب تحرّكها بنفسك، وأسئلة زي الامتحان.',
     'hero.cta': 'ابدأ استكشف', 'hero.about': 'إيه هي Comnt؟',
     'hero.bubble': 'أهلًا! أنا دكتور نعناع. يلا نجرّب سوا؟',
-    'stat.apps': 'تطبيقات', 'stat.labs': 'معمل', 'stat.games': 'لعبة',
+    'stat.apps': n => arCount(n, 'تطبيق', 'تطبيقات'), 'stat.labs': n => arCount(n, 'معمل', 'معامل'), 'stat.games': n => arCount(n, 'لعبة', 'ألعاب'),
     'stages.eyebrow': 'اختار مرحلتك', 'stages.title': 'إنت في سنة كام؟',
     'stages.prep': 'قريبًا', 'stages.count': n => n === 1 ? 'تطبيق واحد' : n === 2 ? 'تطبيقين' : `${n} تطبيقات`,
     'cat.eyebrow': 'المكتبة', 'cat.title': 'جاهز تتعلّم دلوقتي', 'cat.all': 'شوف الكل',
@@ -42,9 +45,9 @@ const T = {
     'install.done': 'خلاص فهمت', 'installed': 'اتسطّب ✓',
     'about.title': 'إحنا Comnt', 'about.lead': 'كومنت أكاديمي مكان بتتعلّم فيه بإيدك: تجرّب وتلعب وتسأل. هدفنا إن المذاكرة تبقى فهم، مش حفظ، ومن غير ما تدفع ولا مليم.',
     'about.name': 'يعني إيه Comnt؟',
-    'np.co.t': 'Co: مع بعض', 'np.co.p': 'بنتعلّم سوا، المدرّس والطالب والأصحاب.',
-    'np.mint.t': 'Mint: نعناع', 'np.mint.p': 'حاجة صغيرة بس أثرها كبير، زي معلومة صح في وقتها.',
-    'np.cm.t': 'Comment: سيب كومنت', 'np.cm.p': 'اسأل وعلّق على اللي بتتعلّمه. السؤال أول الفهم.',
+    'np.co.t': 'مع بعض <bdi>(Co)</bdi>', 'np.co.p': 'بنتعلّم سوا، المدرّس والطالب والأصحاب.',
+    'np.mint.t': 'نعناع <bdi>(Mint)</bdi>', 'np.mint.p': 'حاجة صغيرة بس أثرها كبير، زي معلومة صح في وقتها.',
+    'np.cm.t': 'سيب كومنت <bdi>(Comment)</bdi>', 'np.cm.p': 'اسأل وعلّق على اللي بتتعلّمه. السؤال أول الفهم.',
     'about.values': 'بنشتغل إزاي',
     'v.1.t': 'الفهم قبل الشطارة', 'v.1.p': 'نشرح الفكرة الأول، والتريكات بعدين.',
     'v.2.t': 'العلم في حياتك', 'v.2.p': 'كل درس مربوط بحاجة بتشوفها كل يوم.',
@@ -61,7 +64,7 @@ const T = {
     'hero.lead': 'Interactive lessons, labs and games in one place. Explained in Egyptian Arabic, with experiments you move yourself and exam-style questions.',
     'hero.cta': 'Start exploring', 'hero.about': 'What is Comnt?',
     'hero.bubble': 'Hi! I’m Dr. Mint. Shall we try it together?',
-    'stat.apps': 'apps', 'stat.labs': 'labs', 'stat.games': 'games',
+    'stat.apps': n => n === 1 ? 'app' : 'apps', 'stat.labs': n => n === 1 ? 'lab' : 'labs', 'stat.games': n => n === 1 ? 'game' : 'games',
     'stages.eyebrow': 'Pick your stage', 'stages.title': 'What year are you in?',
     'stages.prep': 'Coming soon', 'stages.count': n => n === 1 ? '1 app' : `${n} apps`,
     'cat.eyebrow': 'Library', 'cat.title': 'Ready to learn now', 'cat.all': 'See all',
@@ -114,7 +117,7 @@ const saveData = () => save(K_DATA, data);
 
 const lang = () => (prefs.lang === 'en' ? 'en' : 'ar');
 const t = (k, ...a) => { const v = T[lang()][k] ?? T.ar[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
-const L = o => (o ? o[lang()] ?? o.ar : '');
+const L = o => (o ? String(o[lang()] ?? o.ar).replace(/الـ /g, 'الـ\u00A0') : '');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // ---------- Data ----------
@@ -187,9 +190,9 @@ function viewHome() {
         <a class="btn btn--secondary" href="#/about">${t('hero.about')}</a>
       </div>
       <div class="stats">
-        <span class="stat"><b>${live.length}</b> ${t('stat.apps')}</span>
-        <span class="stat"><b>${sum('labs')}</b> ${t('stat.labs')}</span>
-        <span class="stat"><b>${sum('games')}</b> ${t('stat.games')}</span>
+        <span class="stat"><b>${live.length}</b> ${t('stat.apps', live.length)}</span>
+        <span class="stat"><b>${sum('labs')}</b> ${t('stat.labs', sum('labs'))}</span>
+        <span class="stat"><b>${sum('games')}</b> ${t('stat.games', sum('games'))}</span>
       </div>
     </div>
     <div class="hero__mint">
@@ -330,7 +333,7 @@ function footer() {
   const c = CAT?.contact || {};
   const social = [['youtube', 'YouTube'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok']].filter(([k]) => c[k]);
   $('#footer').innerHTML = `<div class="footer__in">
-    <div><img src="assets/logo/${document.documentElement.dataset.theme === 'dark' ? 'comnt-logo-animated-reverse' : 'comnt-logo-animated'}.svg" alt="Comnt Academy" width="150" height="40"><p style="margin-top:8px">${t('foot.tag')}</p></div>
+    <div><img src="${logoSrc()}" alt="${lang() === 'ar' ? 'كومنت أكاديمي' : 'Comnt Academy'}" width="150" height="40"><p style="margin-top:8px">${t('foot.tag')}</p></div>
     <div class="row">${social.map(([k, n]) => `<a href="${esc(c[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}
       <button class="btn btn--sm" type="button" id="installBtn">${t('install')}</button></div>
     <p>© ${new Date().getFullYear()} Comnt Academy · ${t('foot.made')}</p>
@@ -398,9 +401,15 @@ async function importData(file) {
 }
 
 // ---------- Theme & language ----------
+// Arabic UI uses the Arabic logo (كومنت); English UI uses the animated Comnt logo.
+function logoSrc() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  return lang() === 'ar' ? `assets/logo/comnt-logo-arabic-${dark ? 'reverse' : 'color'}.svg`
+    : `assets/logo/${dark ? 'comnt-logo-animated-reverse' : 'comnt-logo-animated'}.svg`;
+}
 function applyTheme() {
   const dark = document.documentElement.dataset.theme === 'dark';
-  $('#logo').src = `assets/logo/${dark ? 'comnt-logo-animated-reverse' : 'comnt-logo-animated'}.svg`;
+  $('#logo').src = logoSrc(); $('#logo').alt = lang() === 'ar' ? 'كومنت أكاديمي' : 'Comnt Academy';
   $('meta[name="theme-color"]').content = dark ? '#22375C' : '#FFFBF3';
 }
 $('#themeBtn').addEventListener('click', () => {
@@ -415,7 +424,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
 }
-$('#langBtn').addEventListener('click', () => { prefs.lang = lang() === 'en' ? 'ar' : 'en'; save(K_PREFS, prefs); applyLang(); footer(); route(); });
+$('#langBtn').addEventListener('click', () => { prefs.lang = lang() === 'en' ? 'ar' : 'en'; save(K_PREFS, prefs); applyLang(); applyTheme(); footer(); route(); });
 
 // ---------- Install (PWA) ----------
 let deferred = null;
