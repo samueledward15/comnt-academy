@@ -1,5 +1,5 @@
 // Comnt Hub service worker: network-first for the site (always fresh), cache-first for fonts; works offline.
-const V = 'comnt-hub-v3';
+const V = 'comnt-hub-v4';
 const SHELL = ['./', 'index.html', 'css/hub.css', 'js/app.js', 'js/art.js', 'manifest.webmanifest',
   'data/catalog.json', 'data/khamseena.json',
   'assets/logo/comnt-logo-animated.svg', 'assets/logo/comnt-logo-animated-reverse.svg',
