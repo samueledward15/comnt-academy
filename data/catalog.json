@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-06",
-  "contact": { "email": "", "youtube": "", "facebook": "", "instagram": "", "tiktok": "" },
+  "contact": { "whatsapp": "201283514356", "email": "", "youtube": "", "facebook": "", "instagram": "", "tiktok": "" },
   "stages": [
     { "id": "prep",  "ar": "إعدادي",   "en": "Prep" },
     { "id": "sec",   "ar": "ثانوي",    "en": "Secondary" },

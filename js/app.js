@@ -26,7 +26,7 @@ const T = {
     'how.4.t': 'اختبر نفسك', 'how.4.p': 'أسئلة بالحل والتلميح، وفخاخ الامتحان متعلّم عليها.',
     'kh.title': 'شاي في الخمسينة', 'kh.more': 'كمان واحدة',
     'soon.eyebrow': 'على النار', 'soon.title': 'قريبًا في Comnt',
-    'band.t': 'عايز مادة مش موجودة؟', 'band.p': 'سيب كومنت وقولّنا تحب نعمل إيه بعد كده.', 'band.btn': 'اقترح مادة',
+    'band.t': 'عايز مادة مش موجودة؟', 'band.p': 'سيب كومنت وقولّنا تحب نعمل إيه بعد كده.', 'band.btn': 'اقترح مادة على واتساب', 'band.msg': 'أهلًا Comnt! عايز أقترح مادة: ',
     'band.p.none': 'تابعنا عشان تعرف أول ما ننزّل حاجة جديدة.',
     'explore.title': 'استكشف', 'explore.lead': 'كل دروس ومعامل وألعاب Comnt في مكان واحد. فلتر حسب المرحلة أو المادة.',
     'f.search': 'دوّر على مادة أو درس…', 'f.stage': 'المرحلة', 'f.subject': 'المادة', 'f.type': 'النوع', 'f.all': 'الكل',
@@ -54,7 +54,7 @@ const T = {
     'v.3.t': 'فخاخ الامتحان', 'v.3.p': 'بنقولّك الغلط الشائع قبل ما تقع فيه.',
     'v.4.t': 'شغّال من غير نت', 'v.4.p': 'نزّل التطبيق مرة، وكمّل مذاكرة في أي حتة.',
     'about.mint': 'دكتور نعناع', 'about.mint.p': 'عالِم كبير وخبرة، بيحب شاي النعناع في الخمسينة، وهيكون معاك في كل درس.',
-    'foot.tag': 'اتعلّم بإيدك، مش بعينك بس.', 'foot.made': 'معمول بحب في مصر 🇪🇬',
+    'foot.tag': 'اتعلّم بإيدك، مش بعينك بس.', 'foot.made': 'معمول بحب في مصر 🇪🇬', 'foot.wa': 'كلّمنا على واتساب', 'foot.wa.msg': 'أهلًا Comnt! ',
   },
   en: {
     skip: 'Skip to content', theme: 'Dark mode',
@@ -75,7 +75,7 @@ const T = {
     'how.4.t': 'Test yourself', 'how.4.p': 'Questions with hints and solutions, exam traps flagged.',
     'kh.title': 'Tea in a khamseena', 'kh.more': 'Another one',
     'soon.eyebrow': 'Brewing', 'soon.title': 'Coming soon to Comnt',
-    'band.t': 'Missing a subject?', 'band.p': 'Leave a comment and tell us what to build next.', 'band.btn': 'Suggest a subject',
+    'band.t': 'Missing a subject?', 'band.p': 'Leave a comment and tell us what to build next.', 'band.btn': 'Suggest one on WhatsApp', 'band.msg': 'Hi Comnt! I’d like to suggest a subject: ',
     'band.p.none': 'Follow us to hear first when something new lands.',
     'explore.title': 'Explore', 'explore.lead': 'All Comnt lessons, labs and games in one place. Filter by stage or subject.',
     'f.search': 'Search a subject or lesson…', 'f.stage': 'Stage', 'f.subject': 'Subject', 'f.type': 'Type', 'f.all': 'All',
@@ -103,7 +103,7 @@ const T = {
     'v.3.t': 'Exam traps', 'v.3.p': 'We show you the common mistake before you make it.',
     'v.4.t': 'Works offline', 'v.4.p': 'Install once and keep studying anywhere.',
     'about.mint': 'Dr. Mint', 'about.mint.p': 'A seasoned scientist who loves mint tea in a khamseena glass. He’s with you in every lesson.',
-    'foot.tag': 'Learn with your hands, not just your eyes.', 'foot.made': 'Made with love in Egypt 🇪🇬',
+    'foot.tag': 'Learn with your hands, not just your eyes.', 'foot.made': 'Made with love in Egypt 🇪🇬', 'foot.wa': 'WhatsApp us', 'foot.wa.msg': 'Hi Comnt! ',
   },
 };
 
@@ -244,7 +244,8 @@ function viewHome() {
   ${hasContact ? `<section class="section">
     <div class="band">
       <div><h3>${t('band.t')}</h3><p>${t('band.p')}</p>
-      ${CAT.contact.email ? `<p style="margin-top:14px"><a class="btn btn--secondary" href="mailto:${esc(CAT.contact.email)}?subject=Comnt%20suggestion">${t('band.btn')}</a></p>` : ''}</div>
+      ${CAT.contact.whatsapp ? `<p style="margin-top:14px"><a class="btn btn--secondary" href="${waLink(t('band.msg'))}" target="_blank" rel="noopener">${t('band.btn')}</a></p>`
+        : CAT.contact.email ? `<p style="margin-top:14px"><a class="btn btn--secondary" href="mailto:${esc(CAT.contact.email)}?subject=Comnt%20suggestion">${t('band.btn')}</a></p>` : ''}</div>
       <img src="assets/mint/think.svg" alt="" width="110" height="220">
     </div>
   </section>` : ''}`;
@@ -329,12 +330,16 @@ function viewAbout() {
   </section>`;
 }
 
+// WhatsApp chat link with a ready first message (number from catalog.json contact.whatsapp, international format, no +)
+const waLink = msg => `https://wa.me/${encodeURIComponent(CAT.contact.whatsapp)}?text=${encodeURIComponent(msg)}`;
+
 function footer() {
   const c = CAT?.contact || {};
   const social = [['youtube', 'YouTube'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok']].filter(([k]) => c[k]);
+  if (c.whatsapp) social.unshift(['whatsapp', t('foot.wa')]);
   $('#footer').innerHTML = `<div class="footer__in">
     <div><img src="${logoSrc()}" alt="${lang() === 'ar' ? 'كومنت أكاديمي' : 'Comnt Academy'}" width="150" height="40"><p style="margin-top:8px">${t('foot.tag')}</p></div>
-    <div class="row">${social.map(([k, n]) => `<a href="${esc(c[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}
+    <div class="row">${social.map(([k, n]) => `<a href="${k === 'whatsapp' ? waLink(t('foot.wa.msg')) : esc(c[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}
       <button class="btn btn--sm" type="button" id="installBtn">${t('install')}</button></div>
     <p>© ${new Date().getFullYear()} Comnt Academy · ${t('foot.made')}</p>
   </div>`;
