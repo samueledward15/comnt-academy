@@ -116,7 +116,7 @@ main:focus, main:focus-visible { outline: none; }
 .hero__lead { font-size: clamp(17px, 2vw, 19.5px); max-width: 46ch; color: inherit; opacity: .92; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .hero__mint { align-self: end; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 10px; }
-.hero__mint img { width: min(100%, 250px); height: auto; display: block; margin-bottom: -6px; animation: bob 4s ease-in-out infinite; transform-origin: bottom center; }
+.hero__mint img { width: min(100%, 330px); height: auto; display: block; margin-bottom: -6px; animation: bob 4s ease-in-out infinite; transform-origin: bottom center; }
 .hero__bubble { position: relative; align-self: flex-start; background: var(--white); color: var(--comnt-navy); border: 3px solid var(--outline); border-radius: 26px; padding: 10px 16px; font-weight: 800; font-size: 15px; line-height: 1.35; max-width: 190px; animation: pop .5s .4s both cubic-bezier(.3,1.6,.6,1); }
 .hero__bubble::after { content: ""; position: absolute; bottom: -12px; inset-inline-end: 34px; width: 18px; height: 18px; background: inherit; border: 3px solid var(--outline); border-top: 0; border-inline-start: 0; transform: rotate(45deg); border-end-end-radius: 4px; }
 [dir="rtl"] .hero__bubble::after { transform: rotate(-45deg); }
@@ -129,7 +129,7 @@ main:focus, main:focus-visible { outline: none; }
   .hero { grid-template-columns: 1fr; padding: 28px 22px 0; border-radius: 30px; }
   .hero__text { padding-bottom: 0; }
   .hero__mint { flex-direction: row-reverse; align-items: flex-end; justify-content: center; gap: 10px; padding-top: 18px; }
-  .hero__mint img { width: 104px; margin-bottom: -4px; }
+  .hero__mint img { width: 150px; margin-bottom: -4px; }
   .hero__bubble { font-size: 14px; max-width: 190px; align-self: center; margin-bottom: 40px; }
   .hero__bubble::after { display: none; }
 }
@@ -207,7 +207,7 @@ main:focus, main:focus-visible { outline: none; }
 .band { display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center; background: var(--salmon); color: var(--comnt-navy); border: 3px solid var(--outline); border-radius: var(--radius-xl); padding: 26px 30px; }
 .band h3 { font: 800 24px/1.25 var(--font-brand); }
 .band p { margin-top: 6px; }
-.band img { width: 110px; }
+.band img { width: 120px; }
 @media (max-width: 700px) { .band { grid-template-columns: 1fr; text-align: center; } .band img { margin: 0 auto; } }
 
 /* ---------- Shelf ---------- */

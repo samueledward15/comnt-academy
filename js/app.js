@@ -197,7 +197,7 @@ function viewHome() {
     </div>
     <div class="hero__mint">
       <div class="hero__bubble">${t('hero.bubble')}</div>
-      <img src="assets/mint/wave.svg" alt="${t('about.mint')}" width="290" height="580">
+      <img src="assets/mint/wave.svg" alt="${t('about.mint')}" width="330" height="379">
     </div>
   </section>
 
@@ -246,7 +246,7 @@ function viewHome() {
       <div><h3>${t('band.t')}</h3><p>${t('band.p')}</p>
       ${CAT.contact.whatsapp ? `<p style="margin-top:14px"><a class="btn btn--secondary" href="${waLink(t('band.msg'))}" target="_blank" rel="noopener">${t('band.btn')}</a></p>`
         : CAT.contact.email ? `<p style="margin-top:14px"><a class="btn btn--secondary" href="mailto:${esc(CAT.contact.email)}?subject=Comnt%20suggestion">${t('band.btn')}</a></p>` : ''}</div>
-      <img src="assets/mint/think.svg" alt="" width="110" height="220">
+      <img src="assets/mint/think.svg" alt="" width="120" height="199">
     </div>
   </section>` : ''}`;
 }
@@ -280,7 +280,7 @@ function renderResults() {
     (!q || [i.title, i.level, i.unit, i.blurb].some(o => (o.ar + ' ' + o.en).toLowerCase().includes(q))))
     .sort((a, b) => (a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1));
   $('#results').innerHTML = list.length ? `<div class="grid">${list.map(card).join('')}</div>`
-    : `<div class="empty"><img src="assets/mint/think.svg" alt="" width="120" height="240"><p>${t('empty')}</p></div>`;
+    : `<div class="empty"><img src="assets/mint/think.svg" alt="" width="120" height="199"><p>${t('empty')}</p></div>`;
 }
 
 function viewShelf() {
@@ -307,7 +307,7 @@ function viewShelf() {
 function viewAbout() {
   return `
   <div class="about-hero">
-    <img src="assets/mint/tea.svg" alt="${t('about.mint')}" width="180" height="360">
+    <img src="assets/mint/tea.svg" alt="${t('about.mint')}" width="180" height="364">
     <div><span class="eyebrow">Comnt Academy · كومنت أكاديمي</span><h1>${t('about.title')}</h1><p>${t('about.lead')}</p>
       <div class="hero__cta"><a class="btn" href="#/explore">${t('hero.cta')} ${ICON.arrow}</a><button class="btn btn--secondary" type="button" id="installBtn3">${t('install')}</button></div></div>
   </div>
@@ -326,7 +326,7 @@ function viewAbout() {
     </div>
   </section>
   <section class="section">
-    <div class="band" style="background:var(--mint)"><div><h3>${t('about.mint')}</h3><p>${t('about.mint.p')}</p></div><img src="assets/mint/explain.svg" alt="" width="110" height="220"></div>
+    <div class="band" style="background:var(--mint)"><div><h3>${t('about.mint')}</h3><p>${t('about.mint.p')}</p></div><img src="assets/mint/explain.svg" alt="" width="120" height="139"></div>
   </section>`;
 }
 
@@ -453,7 +453,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet'
 (async function boot() {
   applyLang(); applyTheme();
   try { [CAT, FACTS] = await Promise.all([getJSON('data/catalog.json'), getJSON('data/khamseena.json')]); }
-  catch { app.innerHTML = `<div class="empty"><img src="assets/mint/think.svg" alt="" width="120" height="240"><p>${t('empty')}</p></div>`; return; }
+  catch { app.innerHTML = `<div class="empty"><img src="assets/mint/think.svg" alt="" width="120" height="199"><p>${t('empty')}</p></div>`; return; }
   footer(); route();
   window.addEventListener('hashchange', route);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
