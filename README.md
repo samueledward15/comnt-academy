@@ -2,12 +2,16 @@
 
 The site at https://brand.comnt.samueledward.com. Arabic at `/`, English at `/en/`.
 
-- `src/build.py` holds all text and page content. Run `python3 src/build.py` to rebuild `public/`.
+- `src/build.py` holds all text and page content. Run `python3 src/build.py && python3 src/lib/packs.py` to rebuild `public/`.
 - `src/stage2.py` holds Dr. Mint, illustration, icons, leaf and motion pages plus the home page. `src/art.py` draws the scenes.
-- `src/icons.json` is exported from `comnt-icons.js` in the apps; `src/mint-source/` holds the approved Dr. Mint files.
+- `src/stage3.py` holds social, video, print, app and subject pages. Every template is one SVG with live text; `site.js` re-wraps and exports it.
+- `src/lib/packs.py` runs after the build and makes the template packs and PDFs with the page's own export code.
+- `src/comnt-ui.css` is the app component file, copied to `/downloads/comnt-ui.css`.
+- `src/drmint.py` draws all 12 faces and 7 poses of Dr. Mint from clean shapes into `src/mint-source/`. Change him there, never by tracing.
+- `src/icons.json` holds the icon library, recolored to the nine brand colors (no salmon).
 - Motion: `html[data-motion]` follows the device and the reader can override it. Animated files exist as `face/` (follows device), `live/` (always moves) and `still/`.
 - `src/logos.py` draws every logo file from one set of paths (needs `rsvg-convert`).
 - `public/assets/site.css` and `site.js` are edited by hand.
 - `public/downloads/` is generated: tokens, palette and the logo pack.
 
-Rules: no emoji or typed symbols, no gradients or shadows, text on mint is always navy, and salmon stays a tiny accent (never a cover or panel).
+Rules: no emoji or typed symbols, no gradients or shadows, text on mint is always navy, never green on green (on mint use navy or paper), and salmon is for alerts only (never in icons, drawings, covers or panels).

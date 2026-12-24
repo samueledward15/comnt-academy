@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.3",
   "colors": {
     "mint": {
       "hex": "#7BB526",
@@ -195,8 +195,8 @@
         "en": "Salmon"
       },
       "use": {
-        "ar": "سيب كومنت، وفخ الامتحان، والتنبيه.",
-        "en": "Leave a Comment, Exam Trap and alerts."
+        "ar": "للتنبيه وفخ الامتحان بس، وبمساحة صغيرة.",
+        "en": "Alerts and Exam Trap only, in small amounts."
       }
     }
   },

@@ -44,7 +44,7 @@
   });
   // leaves fly out of the point you touched
   const L = 'M6 60C6 34 24 14 53 14c10 8 16 10 24 20 8 4 14 8 20 10-8 4-10 12-14 14-6 8-8 14-8 16-6 6-8 14-9 13-20 6-60 4-60-27z';
-  const burst = (x, y, colors = ['#7BB526', '#347403', '#F0F7E1', '#22375C']) => {
+  const burst = (x, y, colors = ['#FFFBF3', '#AECBEA', '#F3EAD7', '#22375C']) => {
     if (!moving()) return;
     for (let i = 0; i < 14; i++) {
       const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), a = Math.PI * 2 * i / 14 + Math.random() * .4, d = 90 + Math.random() * 130;
@@ -91,7 +91,7 @@
   // pattern maker: leaves wrap around the tile edges, so it repeats without a seam
   const mk = $('#maker');
   if (mk) {
-    const G = { mint: ['#7BB526', ['#347403', '#F0F7E1', '#22375C']], navy: ['#22375C', ['#7BB526', '#FFFBF3', '#AECBEA']], cream: ['#F3EAD7', ['#7BB526', '#347403', '#22375C']], sky: ['#AECBEA', ['#FFFBF3', '#347403', '#22375C']] };
+    const G = { mint: ['#7BB526', ['#FFFBF3', '#22375C', '#AECBEA']], navy: ['#22375C', ['#7BB526', '#FFFBF3', '#AECBEA']], cream: ['#F3EAD7', ['#7BB526', '#347403', '#22375C']], sky: ['#AECBEA', ['#FFFBF3', '#347403', '#22375C']] };
     let ground = 'mint', seed = 7, svg = ''; const S = 360, out = $('.maker__o', mk);
     const draw = () => {
       let s = seed; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647, n = +$('[name=den]', mk).value, w = +$('[name=siz]', mk).value, pts = [];
@@ -118,4 +118,48 @@
   if (t) { const out = $('.tester__out p', t);
     $('input[type=text]', t).addEventListener('input', e => { out.textContent = e.target.value || e.target.placeholder; });
     $('.seg', t).addEventListener('change', e => { out.style.font = e.target.dataset.font; }); }
+  // ---------- templates: type, re-wrap, export ----------
+  const ctx = document.createElement('canvas').getContext('2d'), NS = 'http://www.w3.org/2000/svg';
+  const fam = f => f.split(',').map(x => `"${x.trim()}"`).join(',');
+  const lay = (g, text) => { // fit the words into the box: wrap first, then shrink
+    const o = JSON.parse(g.dataset.o), words = text.trim().split(/\s+/).filter(Boolean); let size = o.size, lines;
+    for (; ; size *= .94) {
+      ctx.font = `${o.wt} ${size}px ${fam(o.fam)}`; lines = []; let l = '';
+      words.forEach(w => { const n = l ? l + ' ' + w : w; if (l && ctx.measureText(n).width > o.w) { lines.push(l); l = w; } else l = n; }); if (l) lines.push(l);
+      if (size < o.size * .3 || (lines.length <= o.mx && lines.every(x => ctx.measureText(x).width <= o.w))) break;
+    }
+    const y = o.va === 't' ? o.y + size * .8 : o.y - (lines.length - 1) * size * o.lh / 2 + size * .34;
+    g.setAttribute('font-size', size.toFixed(1)); g.replaceChildren(...lines.map((t, i) => { const e = document.createElementNS(NS, 'text'); e.setAttribute('x', o.x); e.setAttribute('y', (y + i * size * o.lh).toFixed(1)); e.textContent = t; return e; }));
+  };
+  const wide = g => { const o = JSON.parse(g.dataset.o), z = +g.getAttribute('font-size'); ctx.font = `${o.wt} ${z}px ${fam(o.fam)}`; return $$('text', g).some(t => ctx.measureText(t.textContent).width > o.w * 1.02); };
+  if ($('[data-o]')) document.fonts.ready.then(() => $$('[data-o]').forEach(g => { if (wide(g)) lay(g, $$('text', g).map(t => t.textContent).join(' ')); }));
+  document.addEventListener('input', async e => {
+    const i = e.target.closest('.tp__f input'); if (!i) return; const g = $(`[data-t="${i.dataset.k}"]`, i.closest('.tp')), o = JSON.parse(g.dataset.o);
+    await Promise.all(o.fam.split(',').map(f => document.fonts.load(`${o.wt} 40px "${f.trim()}"`, i.value || 'a'))); lay(g, i.value);
+  });
+  const F = [['Lalezar', 400, 'lalezar-arabic-400-normal', 'U+600-6FF,U+200C-200F'], ['Lalezar', 400, 'lalezar-latin-400-normal', 'U+0-FF,U+2010-206F'], ['Baloo Bhaijaan 2', '400 800', 'baloo-bhaijaan-2-arabic-wght-normal', 'U+600-6FF,U+200C-200F'], ['Baloo Bhaijaan 2', '400 800', 'baloo-bhaijaan-2-latin-wght-normal', 'U+0-FF,U+2010-206F'], ['DM Sans', '100 1000', 'dm-sans-latin-wght-normal', 'U+0-FF,U+2010-206F,U+2212'], ['IBM Plex Sans Arabic', 500, 'ibm-plex-sans-arabic-arabic-500-normal', ''], ['IBM Plex Sans Arabic', 700, 'ibm-plex-sans-arabic-arabic-700-normal', '']];
+  let fontCss; // an SVG drawn as a picture can't see the page's fonts, so they travel inside it
+  const fonts = () => fontCss ||= Promise.all(F.map(async ([n, w, f, r]) => { const b = await (await fetch(`/assets/fonts/${f}.woff2`)).blob(), d = await new Promise(k => { const x = new FileReader(); x.onload = () => k(x.result); x.readAsDataURL(b); }); return `@font-face{font-family:"${n}";font-weight:${w};src:url(${d}) format("woff2");${r ? 'unicode-range:' + r : ''}}`; })).then(a => a.join('')).catch(e => { fontCss = null; throw e; });
+  const plain = tp => { const s = $('.tp__s svg', tp).cloneNode(true); $$('[data-o]', s).forEach(g => { g.removeAttribute('data-o'); g.removeAttribute('data-t'); }); return s; };
+  const pngOf = async (tp, blank) => {
+    const s = plain(tp), k = +tp.dataset.scale, w = s.viewBox.baseVal.width, h = s.viewBox.baseVal.height, st = document.createElementNS(NS, 'style'); st.textContent = await fonts(); s.prepend(st);
+    if (blank) $$('text', s).forEach(t => t.remove());
+    const im = new Image(), url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)], { type: 'image/svg+xml' })); im.src = url; await im.decode();
+    const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const x = c.getContext('2d');
+    x.drawImage(im, 0, 0, c.width, c.height); await new Promise(r => setTimeout(r, 120)); x.clearRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); // Safari paints embedded fonts on the second pass
+    URL.revokeObjectURL(url); return c;
+  };
+  window.comntPng = async (tp, blank) => (await pngOf(tp, blank)).toDataURL('image/png');
+  const give = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-png],[data-svg]'); if (!b) return; const tp = b.closest('.tp');
+    if ('svg' in b.dataset) return give(new Blob([new XMLSerializer().serializeToString(plain(tp))], { type: 'image/svg+xml' }), tp.dataset.name + '.svg');
+    b.disabled = true; try { const c = await pngOf(tp); await new Promise(r => c.toBlob(x => { give(x, tp.dataset.name + '.png'); r(); }, 'image/png')); say(toast.dataset.got); } catch { say(toast.dataset.fail); } b.disabled = false;
+  });
+  // app components
+  document.addEventListener('click', e => {
+    const o = e.target.closest('.cui-opt'); if (o) { const q = o.closest('[data-quiz]'), ok = 'ok' in o.dataset; $$('.cui-opt', q).forEach(x => x.classList.remove('is-right', 'is-wrong')); o.classList.add(ok ? 'is-right' : 'is-wrong'); $('.cui-quiz__f', q).textContent = ok ? q.dataset.right : q.dataset.wrong; if (ok) burst(e.clientX, e.clientY); return; }
+    const s = e.target.closest('[data-send]'); if (s) { const t = $('textarea', s.closest('form')); if (!t.value.trim()) return t.focus(); s.textContent = s.dataset.sent; s.disabled = true; t.readOnly = true; return; }
+    const c = e.target.closest('[data-code]'); if (c) { const n = $('.stage', c.closest('.ui')).cloneNode(true); $$('*', n).forEach(x => ['onclick', 'onsubmit'].forEach(a => x.removeAttribute(a))); put('<link rel="stylesheet" href="https://brand.comnt.samueledward.com/downloads/comnt-ui.css">\n' + n.innerHTML.trim()); }
+  });
 })();
