@@ -12,7 +12,7 @@ with sync_playwright() as p:
         pg=br.new_page(viewport=dict(width=w,height=h)); errs=[]
         pg.on('console',lambda m:m.type=='error' and errs.append(m.text)); pg.on('response',lambda r:r.status>=400 and errs.append(r.url))
         for u in pages:
-            pg.goto(b+u,wait_until='networkidle'); pg.wait_for_timeout(3000 if 'logo' in u else 300)
+            pg.goto(b+u,wait_until='networkidle'); pg.wait_for_timeout(1500)
             over=pg.evaluate("()=>{const W=innerWidth;return [document.documentElement.scrollWidth-W,[...document.querySelectorAll('main *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>W+2||r.left<-2)&&!e.closest('.cover__art,.tile__art,.scroll,.poster,.stage')}).slice(0,5).map(e=>e.tagName+'.'+e.className)]}")
             f='shots/'+n+(u.strip('/').replace('/','_') or 'home')+'.png'; pg.screenshot(path=f,full_page=True); print(n,u,over,errs); errs.clear()
     br.close()
