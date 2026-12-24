@@ -1,0 +1,229 @@
+{
+  "version": "0.1",
+  "colors": {
+    "mint": {
+      "hex": "#7BB526",
+      "rgb": [
+        123,
+        181,
+        38
+      ],
+      "cmyk": [
+        32,
+        0,
+        79,
+        29
+      ],
+      "name": {
+        "ar": "نعناع",
+        "en": "Mint"
+      },
+      "use": {
+        "ar": "لون البراند. ورقة اللوجو، الزرار الأساسي، والمساحات الكبيرة.",
+        "en": "The brand color. Logo leaf, main button, big fills."
+      }
+    },
+    "mint-deep": {
+      "hex": "#347403",
+      "rgb": [
+        52,
+        116,
+        3
+      ],
+      "cmyk": [
+        55,
+        0,
+        97,
+        55
+      ],
+      "name": {
+        "ar": "نعناع غامق",
+        "en": "Mint deep"
+      },
+      "use": {
+        "ar": "«Co» في اللوجو، والكلام الأخضر واللينكات.",
+        "en": "“Co” in the logo, green text and links."
+      }
+    },
+    "mint-cream": {
+      "hex": "#F0F7E1",
+      "rgb": [
+        240,
+        247,
+        225
+      ],
+      "cmyk": [
+        3,
+        0,
+        9,
+        3
+      ],
+      "name": {
+        "ar": "نعناع فاتح",
+        "en": "Mint cream"
+      },
+      "use": {
+        "ar": "خلفيات هادية، فقاعات الكومنت، واستراحة شاي.",
+        "en": "Soft grounds, comment bubbles, Tea Break."
+      }
+    },
+    "navy": {
+      "hex": "#22375C",
+      "rgb": [
+        34,
+        55,
+        92
+      ],
+      "cmyk": [
+        63,
+        40,
+        0,
+        64
+      ],
+      "name": {
+        "ar": "كحلي",
+        "en": "Navy"
+      },
+      "use": {
+        "ar": "الحبر: كل الكلام، الحدود، والخلفيات الغامقة.",
+        "en": "The ink: all text, outlines, dark grounds."
+      }
+    },
+    "paper": {
+      "hex": "#FFFBF3",
+      "rgb": [
+        255,
+        251,
+        243
+      ],
+      "cmyk": [
+        0,
+        2,
+        5,
+        0
+      ],
+      "name": {
+        "ar": "ورق",
+        "en": "Paper"
+      },
+      "use": {
+        "ar": "خلفية الصفحة. بنستخدمه بدل الأبيض الصريح.",
+        "en": "The page ground, in place of plain white."
+      }
+    },
+    "cream": {
+      "hex": "#F3EAD7",
+      "rgb": [
+        243,
+        234,
+        215
+      ],
+      "cmyk": [
+        0,
+        4,
+        12,
+        5
+      ],
+      "name": {
+        "ar": "كريمي",
+        "en": "Cream"
+      },
+      "use": {
+        "ar": "كروت ومساحات فوق الورق.",
+        "en": "Cards and panels on paper."
+      }
+    },
+    "sky": {
+      "hex": "#AECBEA",
+      "rgb": [
+        174,
+        203,
+        234
+      ],
+      "cmyk": [
+        26,
+        13,
+        0,
+        8
+      ],
+      "name": {
+        "ar": "سماوي",
+        "en": "Sky"
+      },
+      "use": {
+        "ar": "المعلومات والنصايح. من قميص دكتور نعناع.",
+        "en": "Info and tips. From Dr. Mint’s shirt."
+      }
+    },
+    "cinnamon": {
+      "hex": "#7B4B2A",
+      "rgb": [
+        123,
+        75,
+        42
+      ],
+      "cmyk": [
+        0,
+        39,
+        66,
+        52
+      ],
+      "name": {
+        "ar": "قرفة",
+        "en": "Cinnamon"
+      },
+      "use": {
+        "ar": "لمسة دافية لفقرة في الخمسينة.",
+        "en": "A warm touch for In a Khamseena."
+      }
+    },
+    "salmon": {
+      "hex": "#EF8575",
+      "rgb": [
+        239,
+        133,
+        117
+      ],
+      "cmyk": [
+        0,
+        44,
+        51,
+        6
+      ],
+      "name": {
+        "ar": "سلمون",
+        "en": "Salmon"
+      },
+      "use": {
+        "ar": "سيب كومنت، وفخ الامتحان، والتنبيه.",
+        "en": "Leave a Comment, Exam Trap and alerts."
+      }
+    }
+  },
+  "fonts": {
+    "poster": "Lalezar",
+    "headline": "Baloo Bhaijaan 2",
+    "arabic": "IBM Plex Sans Arabic",
+    "latin": "DM Sans"
+  },
+  "ages": {
+    "6-11": {
+      "body": "20-22px",
+      "maxWords": 25,
+      "outline": "4px",
+      "radius": "44px"
+    },
+    "12-18": {
+      "body": "17-18px",
+      "maxWords": 60,
+      "outline": "3px",
+      "radius": "28px"
+    },
+    "18+": {
+      "body": "16-17px",
+      "maxWords": 120,
+      "outline": "2px",
+      "radius": "16px"
+    }
+  }
+}

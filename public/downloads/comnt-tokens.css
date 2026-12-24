@@ -1,0 +1,17 @@
+/* Comnt Academy colors and type. brand.comnt.samueledward.com */
+:root {
+  --comnt-mint: #7BB526;
+  --comnt-mint-deep: #347403;
+  --comnt-mint-cream: #F0F7E1;
+  --comnt-navy: #22375C;
+  --comnt-paper: #FFFBF3;
+  --comnt-cream: #F3EAD7;
+  --comnt-sky: #AECBEA;
+  --comnt-cinnamon: #7B4B2A;
+  --comnt-salmon: #EF8575;
+  --comnt-font-poster: "Lalezar", "Baloo Bhaijaan 2", sans-serif;
+  --comnt-font-brand: "Baloo Bhaijaan 2", "DM Sans", sans-serif;
+  --comnt-font-body: "DM Sans", "IBM Plex Sans Arabic", sans-serif;
+  --comnt-radius: 28px;
+  --comnt-outline: 3px solid var(--comnt-navy);
+}
