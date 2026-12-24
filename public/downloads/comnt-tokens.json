@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "1.0",
   "colors": {
     "mint": {
       "hex": "#7BB526",
@@ -197,6 +197,63 @@
       "use": {
         "ar": "للتنبيه وفخ الامتحان بس، وبمساحة صغيرة.",
         "en": "Alerts and Exam Trap only, in small amounts."
+      }
+    }
+  },
+  "drawing": {
+    "yellow": {
+      "hex": "#FFC929",
+      "name": {
+        "ar": "أصفر",
+        "en": "Yellow"
+      },
+      "use": {
+        "ar": "نور، كهربا، وتركيز.",
+        "en": "Light, power and focus."
+      }
+    },
+    "orange": {
+      "hex": "#F58A1F",
+      "name": {
+        "ar": "برتقالي",
+        "en": "Orange"
+      },
+      "use": {
+        "ar": "عضلات، حركة، ودفا.",
+        "en": "Muscle, movement and warmth."
+      }
+    },
+    "tea-red": {
+      "hex": "#D9472B",
+      "name": {
+        "ar": "أحمر شاي",
+        "en": "Tea red"
+      },
+      "use": {
+        "ar": "قلب، قطب شمالي، وعربيات. من لون الشاي.",
+        "en": "Heart, north pole and cars. From the tea itself."
+      }
+    },
+    "blue": {
+      "hex": "#4FA3E3",
+      "name": {
+        "ar": "أزرق",
+        "en": "Blue"
+      },
+      "use": {
+        "ar": "مية، قطب جنوبي، وسما.",
+        "en": "Water, south pole and sky."
+      }
+    },
+    "violet": {
+      "hex": "#9A7BD0",
+      "name": {
+        "ar": "بنفسجي",
+        "en": "Violet"
+      },
+      "use": {
+        "ar": "مخ، غدد، وورد.",
+        "en": "Brain, glands and flowers."
       }
     }
   },

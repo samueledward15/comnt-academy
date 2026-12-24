@@ -9,6 +9,12 @@
   --comnt-sky: #AECBEA;
   --comnt-cinnamon: #7B4B2A;
   --comnt-salmon: #EF8575;
+  /* inside icons and drawings only */
+  --comnt-draw-yellow: #FFC929;
+  --comnt-draw-orange: #F58A1F;
+  --comnt-draw-tea-red: #D9472B;
+  --comnt-draw-blue: #4FA3E3;
+  --comnt-draw-violet: #9A7BD0;
   --comnt-font-poster: "Lalezar", "Baloo Bhaijaan 2", sans-serif;
   --comnt-font-brand: "Baloo Bhaijaan 2", "DM Sans", sans-serif;
   --comnt-font-body: "DM Sans", "IBM Plex Sans Arabic", sans-serif;

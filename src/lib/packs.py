@@ -25,3 +25,12 @@ with sync_playwright() as p:
             with zipfile.ZipFile(f'public/downloads/comnt-{page}-pack.zip','w',zipfile.ZIP_DEFLATED) as z:
                 for f,a in files: z.write(f,a)
     br.close()
+R='public/'
+with zipfile.ZipFile(R+'downloads/comnt-brand-kit.zip','w',zipfile.ZIP_DEFLATED) as z:
+    for pack,folder in(('comnt-logo-pack.zip','1-logos'),('dr-mint-pack.zip','2-dr-mint'),('comnt-icons.zip','3-icons'),('comnt-illustrations.zip','4-illustrations')):
+        with zipfile.ZipFile(R+'downloads/'+pack) as q:
+            for n in q.namelist(): z.writestr(f'{folder}/{n}',q.read(n))
+    for f in('comnt-tokens.css','comnt-tokens.json','comnt-palette.gpl','comnt-ui.css'): z.write(R+'downloads/'+f,'5-colors-and-code/'+f)
+    for f in sorted(glob.glob(out+'/comnt-*.svg')): z.write(f,'6-templates-svg/'+os.path.basename(f))
+    for f in sorted(glob.glob(R+'downloads/*.pdf')): z.write(f,'6-templates-pdf/'+os.path.basename(f))
+    z.write(R+'brand.md','brand-rules.md')

@@ -15,6 +15,7 @@
   m.addEventListener('click', () => open(!side.classList.contains('open')));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('open')) { open(false); m.focus(); } });
   matchMedia('(min-width:961px)').addEventListener('change', () => open(false));
+  const cur = $('.nav [aria-current]'); if (cur) side.scrollTop = Math.max(0, cur.offsetTop - innerHeight * .6); // keep the open page visible in a long menu
   // age switch: one poster, three levels
   $$('[data-ages]').forEach(g => g.addEventListener('change', e => { $('#' + g.dataset.ages).dataset.age = e.target.value; }));
   // ground picker: shows the right logo file for the ground
@@ -162,4 +163,19 @@
     const s = e.target.closest('[data-send]'); if (s) { const t = $('textarea', s.closest('form')); if (!t.value.trim()) return t.focus(); s.textContent = s.dataset.sent; s.disabled = true; t.readOnly = true; return; }
     const c = e.target.closest('[data-code]'); if (c) { const n = $('.stage', c.closest('.ui')).cloneNode(true); $$('*', n).forEach(x => ['onclick', 'onsubmit'].forEach(a => x.removeAttribute(a))); put('<link rel="stylesheet" href="https://brand.comnt.samueledward.com/downloads/comnt-ui.css">\n' + n.innerHTML.trim()); }
   });
+  // ---------- stage 4: checklist, color pair, copy a block ----------
+  const ck = $('[data-check]');
+  if (ck) {
+    const bx = $$('input', ck), key = 'comnt-check', f = $('img[data-mo]', ck);
+    try { JSON.parse(localStorage.getItem(key) || '[]').forEach((v, i) => { if (bx[i]) bx[i].checked = v; }); } catch { /* starts empty */ }
+    const run = done => { const left = bx.filter(x => !x.checked).length; $('.ck__s', ck).textContent = left ? `${ck.dataset.some} ${left}` : ck.dataset.all; f.dataset.mo = left ? (left > 7 ? 'think' : 'happy') : 'starry'; f.src = faceSrc(f.dataset.mo); try { localStorage.setItem(key, JSON.stringify(bx.map(x => x.checked))); } catch { /* fine */ } if (!left && done) { const r = f.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); } };
+    ck.addEventListener('change', () => run(true)); $('[data-reset]', ck).addEventListener('click', () => { bx.forEach(x => { x.checked = false; }); run(); }); run();
+  }
+  const pr = $('[data-pair]');
+  if (pr) {
+    const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).reduce((a, c, i) => a + c * [.2126, .7152, .0722][i], 0);
+    const run = () => { const [a, b] = $$('select', pr).map(x => x.value), o = $('.pr__o', pr), [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x), r = (hi + .05) / (lo + .05), G = ['#7BB526', '#347403']; o.style.color = a; o.style.background = b; $('.pr__r', pr).textContent = `${G.includes(a) && G.includes(b) ? pr.dataset.green : r >= 4.5 ? pr.dataset.yes : r >= 3 ? pr.dataset.big : pr.dataset.no} (\u2066${Math.floor(r * 10) / 10}:1\u2069)`; };
+    pr.addEventListener('change', run); run();
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-copytext]'); if (b) put($('pre', b.closest('.box')).textContent); });
 })();

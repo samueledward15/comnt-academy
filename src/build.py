@@ -18,6 +18,12 @@ COL=[ # key, hex, ar, en, ground class text color, role ar, role en
  ('sky','#AECBEA','سماوي','Sky','navy','المعلومات والنصايح. من قميص دكتور نعناع.','Info and tips. From Dr. Mint’s shirt.'),
  ('cinnamon','#7B4B2A','قرفة','Cinnamon','paper','لمسة دافية لفقرة في الخمسينة.','A warm touch for In a Khamseena.'),
  ('salmon','#EF8575','سلمون','Salmon','navy','للتنبيه وفخ الامتحان بس، وبمساحة صغيرة.','Alerts and Exam Trap only, in small amounts.')]
+DRAW=[ # colors that live inside icons and illustrations only
+ ('yellow','#FFC929','أصفر','Yellow','نور، كهربا، وتركيز.','Light, power and focus.'),
+ ('orange','#F58A1F','برتقالي','Orange','عضلات، حركة، ودفا.','Muscle, movement and warmth.'),
+ ('tea-red','#D9472B','أحمر شاي','Tea red','قلب، قطب شمالي، وعربيات. من لون الشاي.','Heart, north pole and cars. From the tea itself.'),
+ ('blue','#4FA3E3','أزرق','Blue','مية، قطب جنوبي، وسما.','Water, south pole and sky.'),
+ ('violet','#9A7BD0','بنفسجي','Violet','مخ، غدد، وورد.','Brain, glands and flowers.')]
 H={c[0]:c[1] for c in COL}
 def rgb(h): return tuple(int(h[i:i+2],16) for i in(1,3,5))
 def cmyk(h):
@@ -64,7 +70,11 @@ PAGES=[('strategy','الاستراتيجية','Strategy','إحنا مين، بن
  ('video','الفيديو','Video','من الصورة المصغّرة لشاشة النهاية.','From thumbnail to end screen.','navy'),
  ('print','المطبوعات','Print','شهادة، وورقة عمل، وكارت، وهدايا.','Certificates, worksheets, cards and merch.','sky'),
  ('apps','التطبيقات','Apps','قطع جاهزة لأي تطبيق كومنت.','Ready parts for any Comnt app.','cream'),
- ('subjects','المواد','Subjects','لون وغلاف وأيقونات لكل مادة.','A color, cover and icons per subject.','paper')]
+ ('subjects','المواد','Subjects','لون وغلاف وأيقونات لكل مادة.','A color, cover and icons per subject.','paper'),
+ ('files','الملفات','Files','كل ملفات كومنت في مكان واحد.','Every Comnt file in one place.','mint'),
+ ('check','المراجعة','Check','دقيقة قبل أي نشر.','One minute before you publish.','sky'),
+ ('ai','مع الـAI','With AI','خلي أي AI يصمم ويكتب بهوية كومنت.','Let any AI design and write as Comnt.','navy'),
+ ('log','السجل','Log','إيه اتغيّر، وإمتى.','What changed, and when.','cream')]
 def art(k):
     if k=='strategy': return LEAF('#7BB526','style="width:min(46%,460px);inset-inline-end:-4%;top:-14%;transform:rotate(-12deg)"')+LEAF('#FFFBF3','style="width:min(26%,250px);inset-inline-end:33%;top:7%;transform:rotate(14deg)"')+LEAF('#AECBEA','style="width:min(22%,215px);inset-inline-end:8%;bottom:-13%;transform:rotate(8deg)"')
     if k=='voice': return LEAF('#7BB526','style="width:min(62%,560px);inset-inline-end:-3%;top:-9%"','#FFFBF3')
@@ -79,6 +89,10 @@ def art(k):
     if k=='video': return t_thumb1().svg().replace('<svg ','<svg style="width:min(58%,560px);height:auto;inset-inline-end:4%;top:12%;rotate:4deg;border:4px solid #FFFBF3;border-radius:26px" ',1)
     if k=='print': return t_cert().svg().replace('<svg ','<svg style="width:min(43%,420px);height:auto;inset-inline-end:3%;top:16%;rotate:-5deg;border:3px solid #22375C;border-radius:14px" ',1)
     if k=='apps': return LEAF('#7BB526','style="width:min(44%,400px);inset-inline-end:-3%;top:-10%"','#FFFBF3')+LEAF('#22375C','style="width:min(14%,130px);inset-inline-end:39%;top:7%;transform:rotate(12deg)"')
+    if k=='files': return ''.join(LEAF(c,f'style="width:{w}%;inset-inline-end:{x}%;top:{y}%;transform:rotate({q}deg)"') for x,y,w,q,c in[(-3,-16,30,-10,'#FFFBF3'),(20,38,22,8,'#22375C'),(4,62,18,-8,'#AECBEA'),(40,-10,16,14,'#F3EAD7')])
+    if k=='check': return '<img class="cv-mint" src="/assets/mint/trap.svg" alt="" style="--h:104%;width:auto;max-width:none;inset-inline-end:8%">'
+    if k=='ai': return LEAF('#7BB526','style="width:min(46%,430px);inset-inline-end:-2%;top:-8%"','#22375C')+LEAF('#AECBEA','style="width:min(17%,150px);inset-inline-end:42%;top:12%;transform:rotate(12deg)"')
+    if k=='log': return ''.join(LEAF(c,f'style="width:{w}%;inset-inline-end:{x}%;top:{y}%"') for x,y,w,c in[(3,8,30,'#7BB526'),(32,40,17,'#347403'),(48,60,10,'#22375C')])
     if k=='subjects': return ''.join(LEAF(c,f'style="width:{w}%;inset-inline-end:{x}%;top:{y}%;transform:rotate({q}deg)"') for x,y,w,q,c in[(-4,-14,31,-8,'#AECBEA'),(24,30,24,10,'#7BB526'),(5,58,20,-10,'#22375C'),(43,-8,17,16,'#7B4B2A'),(48,66,13,-12,'#F3EAD7')])
     if k=='motion': return ''.join(LEAF(c,f'style="width:{w}%;inset-inline-end:{x}%;top:{y}%"',d) for x,y,w,c,d in[(3,6,36,'#7BB526','#22375C'),(41,28,15,'#FFFBF3',''),(59,14,7,'#AECBEA','')])
     return f'<div style="position:absolute;inset-inline-end:3%;top:-9%;font:400 clamp(230px,33vw,440px)/1 var(--poster);color:var(--paper)" aria-hidden="true">ن</div><div style="position:absolute;inset-inline-end:clamp(35%,72% - 5vw,46%);top:6%;font:800 clamp(130px,17vw,240px)/1 var(--brand);color:var(--navy)" aria-hidden="true">Cc</div>'
@@ -191,6 +205,7 @@ def logo():
 def colors():
     rt=f'<div class="ratio"><div class="on-paper" style="flex:60"><b>60%</b>{T("ورق وكريمي","Paper and cream")}</div><div class="on-mint" style="flex:22"><b>20%</b>{T("نعناع","Mint")}</div><div class="on-navy" style="flex:18"><b>15%</b>{T("كحلي","Navy")}</div><div class="on-sky" style="flex:8;padding-inline:12px"><b>5%</b>{T("لمسة","Accent")}</div></div><p class="note">{T("النعناع مع لونين مساعدين بالكتير في الصفحة الواحدة. في سن 6–11 مسموح النعناع ياخد الخلفية كلها. والسلمون للتنبيه بس: كلمة أو علامة صغيرة، ومش في رسمة ولا أيقونة ولا غلاف. ومفيش أخضر على أخضر: فوق النعناع بنحط كحلي أو ورق.","Mint plus two supporting colors at most on one page. For ages 6–11 mint may fill the whole ground. Salmon is for alerts only: one word or small mark, never in a drawing, an icon or a cover. And never green on green: on mint we place navy or paper.")}</p>'
     sw='<div class="grid g3">'+''.join(f'<div class="sw"><div class="sw__c" style="background:{h};color:{H[t]}">{T(a,e)}</div><div class="sw__d"><p>{T(ra,re_)}</p><dl class="codes"><div><dt>HEX</dt><dd>{h}</dd></div><div><dt>RGB</dt><dd>{", ".join(map(str,rgb(h)))}</dd></div><div><dt>CMYK</dt><dd>{", ".join(map(str,cmyk(h)))}</dd></div></dl><button class="btn" type="button" data-copy="{h}">{T("انسخ","Copy")} <span class="ltr">{h}</span></button></div></div>' for k,h,a,e,t,ra,re_ in COL)+f'</div><p class="note">{T("أرقام CMYK محسوبة من لون الشاشة. قبل أي طباعة كبيرة اطلب عينة من المطبعة.","CMYK values are calculated from the screen color. Ask your printer for a proof before a big run.")}</p>'
+    dr='<div class="drw">'+''.join(f'<div class="sw"><div class="sw__c" style="background:{h};color:#22375C">{T(a,e)}</div><div class="sw__d"><p>{T(d,de)}</p><button class="btn" type="button" data-copy="{h}" style="margin-top:14px">{T("انسخ","Copy")} <span class="ltr">{h}</span></button></div></div>' for k,h,a,e,d,de in DRAW)+'</div><div class="box" style="margin-top:18px"><div class="stage on-cream"><div class="icd" style="margin:0;justify-content:center">'+''.join(f'<span>{ICONS["spot"][n]}</span>' for n in('lamp','heart','brain','rocket','water','muscle','magnet','plant'))+'</div></div></div>'
     prs=[('navy','paper'),('navy','mint-cream'),('navy','sky'),('navy','mint'),('navy','salmon'),('mint-deep','paper'),('paper','cinnamon'),('mint','navy'),('paper','mint'),('mint-deep','mint'),('mint','paper'),('cinnamon','navy')]
     nm={c[0]:T(c[2],c[3]) for c in COL}
     def verdict(r): return T('لكل الكلام','For all text') if r>=4.5 else T('للعناوين الكبيرة بس','Large headlines only') if r>=3 else T('ممنوع للكلام','Never for text')
@@ -205,6 +220,7 @@ def colors():
     return T('تسعة ألوان، كلها خارجة من ورقة النعناع ولبس دكتور نعناع. النعناع بيقود، والكحلي بيكتب، والباقي بيساعد.','Nine colors, all taken from a mint leaf and Dr. Mint’s outfit. Mint leads, navy writes, the rest support.'),[
      ('mix',T('الخلطة','The mix'),T('النسب دي تقريبية، بس بتخلي أي صفحة تبان كومنت من بعيد.','Rough proportions that make any page look like Comnt from across the room.'),rt),
      ('palette',T('التسعة','The nine'),T('دوس على الكود عشان تنسخه.','Tap a code to copy it.'),sw),
+     ('drawing',T('ألوان الرسم','Drawing colors'),T('خمس ألوان مشبّعة عشان الأيقونات والمشاهد تنوّر. جوّه الرسمة بس: مش خلفية، ولا كلام، ولا زرار.','Five rich colors that bring icons and scenes to life. Inside drawings only: never a ground, text or a button.'),dr),
      ('contrast',T('الكلام على الألوان','Text on color'),T('الأرقام دي نسبة التباين. 4.5 أو أكتر يعني الكل يقدر يقرا بسهولة.','These are contrast ratios. 4.5 or more means everyone can read it easily.'),cx),
      ('themes',T('الفاتح والغامق','Light and dark'),'',thm),('misuse',T('صح وغلط','Do and don’t'),'',bad),('mascot',T('ألوان دكتور نعناع','Dr. Mint’s own colors'),'',ms),('files',T('الملفات','Files'),'',dl)]
 
@@ -231,11 +247,12 @@ def typography():
 
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'stage2.py')).read(),'stage2.py','exec'))  # stage 2 pages share these helpers
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'stage3.py')).read(),'stage3.py','exec'))
-BODY=dict(strategy=strategy,voice=voice,logo=logo,colors=colors,typography=typography,mint=mintpage,illustration=illus,icons=icons,leaf=leafpage,motion=motion,social=socialpage,video=videopage,print=printpage,apps=appspage,subjects=subjectspage)
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'stage4.py')).read(),'stage4.py','exec'))
+BODY=dict(strategy=strategy,voice=voice,logo=logo,colors=colors,typography=typography,mint=mintpage,illustration=illus,icons=icons,leaf=leafpage,motion=motion,social=socialpage,video=videopage,print=printpage,apps=appspage,subjects=subjectspage,files=filespage,check=checkpage,ai=aipage,log=logpage)
 def shell(k,title,desc,main):
     path=k+'/' if k else ''; other=('/en/' if LANG=='ar' else '/')+path
     lk=lambda p:f'<a href="{u(p[0])}"{" aria-current=page" if p[0]==k else ""}>{T(p[1],p[2])}</a>'
-    nav=f'<a href="{u("")}"{" aria-current=page" if not k else ""}>{T("الرئيسية","Home")}</a><small>{T("الأساس","The basics")}</small>'+''.join(map(lk,PAGES[:5]))+f'<small>{T("الشخصية","The character")}</small>'+''.join(map(lk,PAGES[5:10]))+f'<small>{T("التطبيق","In use")}</small>'+''.join(map(lk,PAGES[10:]))
+    nav=f'<a href="{u("")}"{" aria-current=page" if not k else ""}>{T("الرئيسية","Home")}</a><small>{T("الأساس","The basics")}</small>'+''.join(map(lk,PAGES[:5]))+f'<small>{T("الشخصية","The character")}</small>'+''.join(map(lk,PAGES[5:10]))+f'<small>{T("التطبيق","In use")}</small>'+''.join(map(lk,PAGES[10:15]))+f'<small>{T("الأدوات","Tools")}</small>'+''.join(map(lk,PAGES[15:]))
     lg=T('comnt-arabic-color','comnt-primary-color'); full=f'{title} | '+T('هوية كومنت أكاديمي','Comnt Academy brand guidelines') if k else T('هوية كومنت أكاديمي: المرجع الرسمي','Comnt Academy brand guidelines')
     return f'''<!doctype html>
 <html lang="{LANG}" dir="{T('rtl','ltr')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{full}</title><meta name="description" content="{escape(desc)}"><meta name="theme-color" content="#FFFBF3">
@@ -245,7 +262,7 @@ def shell(k,title,desc,main):
 <script>(function(d){{var s;try{{s=localStorage.getItem('comnt-motion')}}catch(e){{}}d.dataset.motion=s||(matchMedia('(prefers-reduced-motion:reduce)').matches?'off':'on')}})(document.documentElement)</script><link rel="preload" href="/assets/fonts/{T('lalezar-arabic-400-normal','baloo-bhaijaan-2-latin-wght-normal')}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v={VER}">{'<link rel="stylesheet" href="/downloads/comnt-ui.css?v='+VER+'">' if k=='apps' else ''}<script src="/assets/site.js?v={VER}" defer></script></head>
 <body><a class="skip" href="#main">{T('روح للمحتوى','Skip to content')}</a>
 <header class="top"><a href="{u('')}">{img(lg,T('كومنت: الرئيسية','Comnt: home'))}</a><button class="btn menu" type="button" aria-expanded="false" data-open="{T('القايمة','Menu')}" data-close="{T('اقفل','Close')}">{T('القايمة','Menu')}</button></header>
-<div class="side"><a class="side__logo" href="{u('')}">{img(lg,T('كومنت: الرئيسية','Comnt: home'))}</a><nav class="nav" aria-label="{T('الأقسام','Sections')}">{nav}</nav><div class="side__foot"><a class="lang" href="{other}" lang="{T('en','ar')}" hreflang="{T('en','ar')}">{T('English','عربي')}</a><button class="motion motion-btn" type="button">{T('الحركة','Motion')}</button><span>{T('الإصدار','Version')} 0.3</span></div></div>
+<div class="side"><a class="side__logo" href="{u('')}">{img(lg,T('كومنت: الرئيسية','Comnt: home'))}</a><nav class="nav" aria-label="{T('الأقسام','Sections')}">{nav}</nav><div class="side__foot"><a class="lang" href="{other}" lang="{T('en','ar')}" hreflang="{T('en','ar')}">{T('English','عربي')}</a><button class="motion motion-btn" type="button">{T('الحركة','Motion')}</button><span><a href="{u('log')}">{T('الإصدار','Version')} {ver()}</a></span></div></div>
 <main id="main" tabindex="-1"><div class="wrap">{main}</div></main>
 <footer class="foot"><div class="wrap"><span>{T('اللوجو ودكتور نعناع ملك كومنت أكاديمي.','The logo and Dr. Mint belong to Comnt Academy.')}</span><a href="https://comnt.samueledward.com/">{T('روح لموقع كومنت','Go to Comnt')}</a></div></footer>
 <div class="toast" role="status" data-ok="{T('اتنسخ','Copied')}" data-son="{T('شغّل الحركة','Turn motion on')}" data-soff="{T('وقّف الحركة','Turn motion off')}" data-got="{T('نزلت','Downloaded')}" data-fail="{T('الصورة منزلتش. جرّب تاني، أو نزّل SVG.','The picture didn’t download. Try again, or get the SVG.')}" data-no="{T('المتصفح منع النسخ. حدّد الكود وانسخه بإيدك.','Your browser blocked copying. Select the code and copy it.')}"></div></body></html>'''
@@ -292,11 +309,12 @@ def build():
             m=f'<header class="cover cover--{c}"><div class="cover__art">{art(k)}</div><h1>{T(a,e)}</h1></header><div class="intro"><p>{intro}</p>{toc}</div>'+''.join(sec(n,*s) for n,s in enumerate(secs,1))+f'<a class="nextpage" href="{u(nx[0])}"><span><small>{T("اللي بعده","Next") if nx[0] else T("ارجع","Back to")}</small>{T(nx[1],nx[2])}</span></a>'
             write(f'{root}/{k}/index.html',shell(k,T(a,e),T(da,de),m))
     LANG='ar'; d=P+'/downloads'; os.makedirs(d,exist_ok=True)
-    write(d+'/comnt-tokens.css','/* Comnt Academy colors and type. brand.comnt.samueledward.com */\n:root {\n'+''.join(f'  --comnt-{k}: {h};\n' for k,h in H.items())+'  --comnt-font-poster: "Lalezar", "Baloo Bhaijaan 2", sans-serif;\n  --comnt-font-brand: "Baloo Bhaijaan 2", "DM Sans", sans-serif;\n  --comnt-font-body: "DM Sans", "IBM Plex Sans Arabic", sans-serif;\n  --comnt-radius: 28px;\n  --comnt-outline: 3px solid var(--comnt-navy);\n}\n')
-    write(d+'/comnt-tokens.json',json.dumps({'version':'0.3','colors':{k:{'hex':h,'rgb':rgb(h),'cmyk':cmyk(h),'name':{'ar':a,'en':e},'use':{'ar':ra,'en':re_}} for k,h,a,e,t,ra,re_ in COL},'fonts':{'poster':'Lalezar','headline':'Baloo Bhaijaan 2','arabic':'IBM Plex Sans Arabic','latin':'DM Sans'},'ages':{'6-11':{'body':'20-22px','maxWords':25,'outline':'4px','radius':'44px'},'12-18':{'body':'17-18px','maxWords':60,'outline':'3px','radius':'28px'},'18+':{'body':'16-17px','maxWords':120,'outline':'2px','radius':'16px'}}},ensure_ascii=False,indent=2))
-    write(d+'/comnt-palette.gpl','GIMP Palette\nName: Comnt\nColumns: 3\n#\n'+''.join('%3d %3d %3d\t%s\n'%(*rgb(h),'Comnt '+e) for k,h,a,e,*_ in COL))
+    write(d+'/comnt-tokens.css','/* Comnt Academy colors and type. brand.comnt.samueledward.com */\n:root {\n'+''.join(f'  --comnt-{k}: {h};\n' for k,h in H.items())+'  /* inside icons and drawings only */\n'+''.join(f'  --comnt-draw-{k}: {h};\n' for k,h,*_ in DRAW)+'  --comnt-font-poster: "Lalezar", "Baloo Bhaijaan 2", sans-serif;\n  --comnt-font-brand: "Baloo Bhaijaan 2", "DM Sans", sans-serif;\n  --comnt-font-body: "DM Sans", "IBM Plex Sans Arabic", sans-serif;\n  --comnt-radius: 28px;\n  --comnt-outline: 3px solid var(--comnt-navy);\n}\n')
+    write(d+'/comnt-tokens.json',json.dumps({'version':ver(),'colors':{k:{'hex':h,'rgb':rgb(h),'cmyk':cmyk(h),'name':{'ar':a,'en':e},'use':{'ar':ra,'en':re_}} for k,h,a,e,t,ra,re_ in COL},'drawing':{k:{'hex':h,'name':{'ar':a,'en':e},'use':{'ar':d_,'en':de}} for k,h,a,e,d_,de in DRAW},'fonts':{'poster':'Lalezar','headline':'Baloo Bhaijaan 2','arabic':'IBM Plex Sans Arabic','latin':'DM Sans'},'ages':{'6-11':{'body':'20-22px','maxWords':25,'outline':'4px','radius':'44px'},'12-18':{'body':'17-18px','maxWords':60,'outline':'3px','radius':'28px'},'18+':{'body':'16-17px','maxWords':120,'outline':'2px','radius':'16px'}}},ensure_ascii=False,indent=2))
+    write(d+'/comnt-palette.gpl','GIMP Palette\nName: Comnt\nColumns: 3\n#\n'+''.join('%3d %3d %3d\t%s\n'%(*rgb(h),'Comnt '+e) for k,h,a,e,*_ in COL+DRAW))
     with zipfile.ZipFile(d+'/comnt-logo-pack.zip','w',zipfile.ZIP_DEFLATED) as z:
         for f in sorted(glob.glob(P+'/assets/logo/*.*')): z.write(f,('SVG/' if f.endswith('svg') else 'PNG/')+os.path.basename(f))
+    tools_out()
     write(P+'/404.html',shell('','404',T('الصفحة مش موجودة','Page not found'),f'<div class="hero" style="min-height:60vh"><div><h1>مفيش صفحة هنا.</h1><p class="l">العنوان اتغيّر أو اتكتب غلط. ارجع للرئيسية واختار القسم.</p><a class="btn btn--go" href="/">الرئيسية</a></div>{mint("think","",style="max-height:420px;width:auto;margin-inline:auto")}</div>'))
     write(P+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{l}{k}</loc></url>' for l in('/','/en/') for k in['']+[p[0]+'/' for p in PAGES])+'</urlset>')
     write(P+'/robots.txt',f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
