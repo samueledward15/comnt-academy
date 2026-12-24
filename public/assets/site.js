@@ -60,7 +60,7 @@
     msgs.forEach(x => { new Image().src = faceSrc(x[1]); });
     const show = (n, quick) => {
       clearTimeout(t1); clearTimeout(t2); i = n % msgs.length;
-      const done = () => { talk.classList.remove('typing'); m.textContent = msgs[i][0]; m.classList.remove('in'); f.dataset.mo = msgs[i][1]; f.src = faceSrc(msgs[i][1]); f.classList.remove('hop'); void m.offsetWidth; m.classList.add('in'); f.classList.add('hop'); };
+      const done = () => { talk.classList.remove('typing'); m.textContent = msgs[i][0]; m.classList.toggle('long', msgs[i][0].length > 17 && i > 0); m.classList.remove('in'); f.dataset.mo = msgs[i][1]; f.src = faceSrc(msgs[i][1]); f.classList.remove('hop'); void m.offsetWidth; m.classList.add('in'); f.classList.add('hop'); };
       if (!moving()) return done();
       talk.classList.add('typing'); t1 = setTimeout(done, quick ? 550 : 1300);
     };

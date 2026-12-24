@@ -253,20 +253,20 @@ html[data-motion=off]::view-transition-group(*),html[data-motion=off]::view-tran
 .motion:hover{background:var(--mint-cream)}
 
 /* ---------- home hero: a giant comment being typed ---------- */
-.talk{position:relative;overflow:hidden;border:var(--line);border-radius:44px;background:var(--mint);height:clamp(520px,calc(100vh - 150px),660px);isolation:isolate;direction:ltr}
+.talk{position:relative;overflow:hidden;border:var(--line);border-radius:44px;background:var(--mint);height:clamp(520px,calc(100vh - 150px),660px);isolation:isolate;direction:ltr;container-type:size}
 .talk__bg>svg{position:absolute;z-index:-1;animation:bobble 8s ease-in-out infinite}
-.talk__b{position:absolute;right:2.5%;top:50%;height:93%;aspect-ratio:102/96;transform:translateY(-50%);max-width:66%;border:0;background:none;padding:0;cursor:pointer;display:block}
+.talk__b{position:absolute;right:2.5%;top:50%;width:min(64cqw,98cqh);aspect-ratio:102/96;transform:translateY(-50%);container-type:inline-size;border:0;background:none;padding:0;cursor:pointer;display:block}
 .talk__b>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .talk__b:active{scale:.985}.talk__b{transition:scale .2s var(--pop)}
 .talk__b:focus-visible{outline-offset:-8px;border-radius:44px}
-.talk__in{position:absolute;inset:24% 21% 26% 15%;display:grid;place-items:center;text-align:center}
+.talk__in{position:absolute;inset:22% 20% 24% 25%;display:grid;place-items:center;text-align:center}
 .talk__in>*{grid-area:1/1}
-.talk__m{font:400 clamp(44px,6.1vw,86px)/1.08 var(--poster);color:var(--navy);margin:0;text-wrap:balance}
-html[lang=en] .talk__m{font:800 clamp(38px,5vw,70px)/1.02 var(--brand);letter-spacing:-.02em}
+.talk__m{font:400 11.4cqi/1.08 var(--poster);color:var(--navy);margin:0;text-wrap:balance}
+html[lang=en] .talk__m{font:800 9.3cqi/1.04 var(--brand);letter-spacing:-.02em}
 .talk__m.in{animation:msg .5s var(--pop) both}
 @keyframes msg{0%{scale:.4;opacity:0}100%{scale:1;opacity:1}}
 .talk .dots{width:min(46%,210px);opacity:0}.talk.typing .dots{opacity:1}.talk.typing .talk__m{visibility:hidden}
-.talk__face{position:absolute;left:1.5%;bottom:-3.2%;height:67%;width:auto;max-width:none;transition:rotate .35s var(--out),translate .35s var(--out);transform-origin:50% 100%}
+.talk__face{position:absolute;left:1.5%;bottom:-3.2%;height:min(67cqh,42cqw);width:auto;max-width:none;transition:rotate .35s var(--out),translate .35s var(--out);transform-origin:50% 100%}
 .talk__face.hop{animation:hop .5s var(--out)}
 @keyframes hop{0%,100%{translate:0 0}40%{translate:0 -26px;scale:.98 1.03}}
 .under{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:20px 48px;align-items:center;padding:30px 6px 0}
@@ -331,9 +331,9 @@ html[lang=en] .talk__m{font:800 clamp(38px,5vw,70px)/1.02 var(--brand);letter-sp
   .bento .tile,.bento .w3,.bento .w4,.bento .w2t{grid-column:span 3;min-height:300px}.mv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){
   .talk{height:min(600px,calc(100svh - 96px));min-height:520px;border-radius:32px}
-  .talk__b{right:-2%;top:2%;transform:none;height:auto;width:104%;max-width:none}
-  .talk__face{height:43%;left:0}
-  .talk__m,html[lang=en] .talk__m{font-size:clamp(38px,11.6vw,52px)}
+  .talk__b{right:-2%;top:2%;transform:none;width:min(104cqw,62cqh)}
+  .talk__face{height:min(41cqh,72cqw);left:0}
+  .talk__m{font-size:12.4cqi}html[lang=en] .talk__m{font-size:10.2cqi}
   .bento .tile,.bento .w3,.bento .w4,.bento .w2t{grid-column:span 6;min-height:260px}
   .bento .fill{scale:1}.tile--face img{height:70%}
   .poses,.steps4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poses .cap{padding:12px 14px}.poses .stage{min-height:200px}.poses .stage img{max-height:180px}
@@ -348,3 +348,7 @@ h1,h2,h3{text-wrap:balance}
 .play__c .seg{align-self:flex-start}
 .cv-mint{height:104%;bottom:-12%}.cv-art{position:absolute;inset-block:0;inset-inline:auto 0;width:74%}
 @media(max-width:680px){.cv-mint{height:66%;bottom:31%}.cv-art{width:100%;inset-block:0 26%}.play__c .seg{display:grid;grid-template-columns:1fr 1fr;align-self:stretch;text-align:center}.play__c .seg label:nth-child(3) span{border-inline-start:0}.play__c .seg label:nth-child(n+3) span{border-top:var(--line)}}
+@media(max-width:680px){.talk__in{inset:20% 20% 24% 17%}}
+.talk__m.long{font-size:9.6cqi}html[lang=en] .talk__m.long{font-size:8cqi}
+@media(min-width:681px){.talk__in{inset:22% 24% 24% 24%}}
+@media(max-width:680px){.talk__in{right:23%;left:15%}.talk__m.long{font-size:10.6cqi}html[lang=en] .talk__m.long{font-size:8.8cqi}}
