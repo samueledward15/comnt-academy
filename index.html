@@ -33,6 +33,7 @@
     try {
       var p = JSON.parse(localStorage.getItem('comnt-hub:prefs') || '{}');
       if (p.theme) document.documentElement.dataset.theme = p.theme;
+      document.documentElement.dataset.motion = p.motion || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
       if (p.lang === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
     } catch (e) {}
   </script>

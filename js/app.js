@@ -1,6 +1,7 @@
 // Comnt Academy Hub — tiny hash router, catalog-driven.
 // Add a new app = add one item to data/catalog.json. Nothing else.
-import { ART, STAGE_ICON, STAGE_BG, GLASS } from './art.js';
+import { ART, STAGE_ICON, GLASS } from './art.js';
+import { SPOT, LEAF, TAIL } from './brand.js';
 
 // Arabic counted noun: 3–10 take the plural, 1–2 and 11+ the singular.
 const arCount = (n, one, many) => (n >= 3 && n <= 10 ? many : one);
@@ -13,8 +14,8 @@ const T = {
     'hero.eyebrow': 'كومنت أكاديمي · مجانًا',
     'hero.title': 'اتعلّم <mark>بإيدك</mark><br>مش بعينك بس.',
     'hero.lead': 'دروس ومعامل وألعاب تفاعلية في مكان واحد. شرح بالعامية المصرية، وتجارب تحرّكها بنفسك، وأسئلة زي الامتحان.',
-    'hero.cta': 'يلا نستكشف', 'hero.about': 'إيه هي Comnt؟',
-    'hero.bubble': 'أهلًا! أنا دكتور نعناع. يلا نجرّب سوا؟',
+    'hero.cta': 'يلا نستكشف', 'tour': 'خد لفة مع دكتور نعناع', 'tour.short': 'الجولة', 'motion.on': 'شغّل الحركة', 'motion.off': 'وقّف الحركة',
+    'hero.bubble': 'أهلًا بيك!<br>يلا نجرّب سوا؟',
     'stat.apps': n => arCount(n, 'تطبيق', 'تطبيقات'), 'stat.labs': n => arCount(n, 'معمل', 'معامل'), 'stat.games': n => arCount(n, 'لعبة', 'ألعاب'),
     'stages.eyebrow': 'اختار مرحلتك', 'stages.title': 'إنت في سنة كام؟',
     'stages.prep': 'قريبًا', 'stages.count': n => n === 1 ? 'تطبيق واحد' : n === 2 ? 'تطبيقين' : `${n} تطبيقات`,
@@ -62,8 +63,8 @@ const T = {
     'hero.eyebrow': 'Comnt Academy · Free',
     'hero.title': 'Learn with your <mark>hands</mark>,<br>not just your eyes.',
     'hero.lead': 'Interactive lessons, labs and games in one place. Explained in Egyptian Arabic, with experiments you move yourself and exam-style questions.',
-    'hero.cta': 'Start exploring', 'hero.about': 'What is Comnt?',
-    'hero.bubble': 'Hi! I’m Dr. Mint. Shall we try it together?',
+    'hero.cta': 'Start exploring', 'tour': 'Tour with Dr. Mint', 'tour.short': 'The tour', 'motion.on': 'Turn motion on', 'motion.off': 'Turn motion off',
+    'hero.bubble': 'Hello!<br>Shall we try it together?',
     'stat.apps': n => n === 1 ? 'app' : 'apps', 'stat.labs': n => n === 1 ? 'lab' : 'labs', 'stat.games': n => n === 1 ? 'game' : 'games',
     'stages.eyebrow': 'Pick your stage', 'stages.title': 'What year are you in?',
     'stages.prep': 'Coming soon', 'stages.count': n => n === 1 ? '1 app' : `${n} apps`,
@@ -134,15 +135,14 @@ const ICON = {
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
   download: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   upload: '<svg viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>',
-  read: '<svg viewBox="0 0 48 48"><path d="M6 12c6-3 12-3 18 0 6-3 12-3 18 0v26c-6-3-12-3-18 0-6-3-12-3-18 0zM24 12v26"/></svg>',
-  lab: '<svg viewBox="0 0 48 48"><path d="M18 6h12M20 6v14L9 38a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 38L28 20V6"/><path d="M14 30h20"/></svg>',
-  game: '<svg viewBox="0 0 48 48"><rect x="5" y="14" width="38" height="22" rx="11"/><path d="M15 21v8M11 25h8"/><circle cx="31" cy="23" r="1.6"/><circle cx="35" cy="28" r="1.6"/></svg>',
-  quiz: '<svg viewBox="0 0 48 48"><path d="M10 6h22l8 8v28H10z"/><path d="M17 22l4 4 8-9M17 34h14"/></svg>',
-  bulb: '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>',
-  globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
-  trap: '<svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>',
-  wifi: '<svg viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg>',
 };
+
+// ---------- Brand helpers ----------
+const moving = () => document.documentElement.dataset.motion !== 'off';
+const mintSrc = pose => `assets/mint/${moving() ? 'live' : 'still'}/${pose}.svg`;
+const leaf = cls => `<svg class="leaf ${cls}" viewBox="0 7 102 96" aria-hidden="true"><path d="${TAIL}"/><path d="${LEAF}"/><g stroke="none"><path d="${TAIL}"/><path d="${LEAF}"/></g></svg>`;
+const tourUrl = () => `https://brand.comnt.samueledward.com${lang() === 'en' ? '/en' : ''}/tour/`;
+const motionBtn = cls => `<button class="${cls}" type="button" data-motion-btn>${t(moving() ? 'motion.off' : 'motion.on')}</button>`;
 
 // ---------- Card ----------
 function card(it) {
@@ -181,23 +181,25 @@ function viewHome() {
   const hasContact = Object.values(CAT.contact || {}).some(Boolean);
   return `
   <section class="hero">
+    ${leaf('leaf--a')}${leaf('leaf--b')}${leaf('leaf--c')}
     <div class="hero__text">
       <span class="eyebrow">${t('hero.eyebrow')}</span>
       <h1>${t('hero.title')}</h1>
       <p class="hero__lead">${t('hero.lead')}</p>
       <div class="hero__cta">
         <a class="btn" href="#/explore">${t('hero.cta')} ${ICON.arrow}</a>
-        <a class="btn btn--secondary" href="#/about">${t('hero.about')}</a>
+        <a class="btn btn--secondary" href="${tourUrl()}">${t('tour')}</a>
       </div>
       <div class="stats">
         <span class="stat"><b>${live.length}</b> ${t('stat.apps', live.length)}</span>
         <span class="stat"><b>${sum('labs')}</b> ${t('stat.labs', sum('labs'))}</span>
         <span class="stat"><b>${sum('games')}</b> ${t('stat.games', sum('games'))}</span>
+        ${moving() ? '' : motionBtn('stat stat--btn')}
       </div>
     </div>
     <div class="hero__mint">
-      <div class="hero__bubble">${t('hero.bubble')}</div>
-      <img src="assets/mint/wave.svg" alt="${t('about.mint')}" width="330" height="379">
+      <div class="hero__bubble">${leaf('')}<span>${t('hero.bubble')}</span></div>
+      <img src="${mintSrc('wave')}" alt="${t('about.mint')}" width="333" height="378">
     </div>
   </section>
 
@@ -206,7 +208,7 @@ function viewHome() {
     <div class="stages">
       ${CAT.stages.map(s => { const n = stageCount(s.id); return `
         <a class="stage" href="#/explore?stage=${s.id}">
-          <span class="stage__icon ${STAGE_BG[s.id]}">${STAGE_ICON[s.id]}</span>
+          <span class="spot">${SPOT[STAGE_ICON[s.id]]}</span>
           <b>${esc(L(s))}</b><small>${n ? t('stages.count', n) : t('stages.prep')}</small>
         </a>`; }).join('')}
     </div>
@@ -223,7 +225,7 @@ function viewHome() {
   <section class="section">
     <div class="section__head"><div><span class="eyebrow">${t('how.eyebrow')}</span><h2 class="h-section">${t('how.title')}</h2></div></div>
     <div class="steps">
-      ${[['read', 1], ['lab', 2], ['game', 3], ['quiz', 4]].map(([ic, n]) => `<div class="step">${ICON[ic]}<b>${t(`how.${n}.t`)}</b><p>${t(`how.${n}.p`)}</p></div>`).join('')}
+      ${[['books', 1], ['magnet', 2], ['games', 3], ['review', 4]].map(([ic, n]) => `<div class="step"><span class="spot">${SPOT[ic]}</span><b>${t(`how.${n}.t`)}</b><p>${t(`how.${n}.p`)}</p></div>`).join('')}
     </div>
   </section>
 
@@ -246,7 +248,7 @@ function viewHome() {
       <div><h3>${t('band.t')}</h3><p>${t('band.p')}</p>
       ${CAT.contact.whatsapp ? `<p style="margin-top:14px"><a class="btn btn--secondary" href="${waLink(t('band.msg'))}" target="_blank" rel="noopener">${t('band.btn')}</a></p>`
         : CAT.contact.email ? `<p style="margin-top:14px"><a class="btn btn--secondary" href="mailto:${esc(CAT.contact.email)}?subject=Comnt%20suggestion">${t('band.btn')}</a></p>` : ''}</div>
-      <img src="assets/mint/think.svg" alt="" width="120" height="199">
+      <img src="${mintSrc('think')}" alt="" width="120" height="195">
     </div>
   </section>` : ''}`;
 }
@@ -280,7 +282,7 @@ function renderResults() {
     (!q || [i.title, i.level, i.unit, i.blurb].some(o => (o.ar + ' ' + o.en).toLowerCase().includes(q))))
     .sort((a, b) => (a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1));
   $('#results').innerHTML = list.length ? `<div class="grid">${list.map(card).join('')}</div>`
-    : `<div class="empty"><img src="assets/mint/think.svg" alt="" width="120" height="199"><p>${t('empty')}</p></div>`;
+    : `<div class="empty"><img src="${mintSrc('think')}" alt="" width="120" height="195"><p>${t('empty')}</p></div>`;
 }
 
 function viewShelf() {
@@ -307,9 +309,9 @@ function viewShelf() {
 function viewAbout() {
   return `
   <div class="about-hero">
-    <img src="assets/mint/tea.svg" alt="${t('about.mint')}" width="180" height="364">
+    <img src="${mintSrc('tea')}" alt="${t('about.mint')}" width="180" height="362">
     <div><span class="eyebrow">Comnt Academy · كومنت أكاديمي</span><h1>${t('about.title')}</h1><p>${t('about.lead')}</p>
-      <div class="hero__cta"><a class="btn" href="#/explore">${t('hero.cta')} ${ICON.arrow}</a><button class="btn btn--secondary" type="button" id="installBtn3">${t('install')}</button></div></div>
+      <div class="hero__cta"><a class="btn" href="#/explore">${t('hero.cta')} ${ICON.arrow}</a><a class="btn btn--secondary" href="${tourUrl()}">${t('tour')}</a><button class="btn btn--secondary" type="button" id="installBtn3">${t('install')}</button></div></div>
   </div>
   <section class="section">
     <h2 class="h-section" style="margin-bottom:20px">${t('about.name')}</h2>
@@ -322,11 +324,11 @@ function viewAbout() {
   <section class="section">
     <h2 class="h-section" style="margin-bottom:20px">${t('about.values')}</h2>
     <div class="values">
-      ${[['bulb', 1], ['globe', 2], ['trap', 3], ['wifi', 4]].map(([ic, n]) => `<div class="value">${ICON[ic]}<div><b>${t(`v.${n}.t`)}</b><p>${t(`v.${n}.p`)}</p></div></div>`).join('')}
+      ${[['brain', 1], ['house', 2], ['shield', 3], ['phone', 4]].map(([ic, n]) => `<div class="value"><span class="spot">${SPOT[ic]}</span><div><b>${t(`v.${n}.t`)}</b><p>${t(`v.${n}.p`)}</p></div></div>`).join('')}
     </div>
   </section>
   <section class="section">
-    <div class="band" style="background:var(--mint)"><div><h3>${t('about.mint')}</h3><p>${t('about.mint.p')}</p></div><img src="assets/mint/explain.svg" alt="" width="120" height="139"></div>
+    <div class="band" style="background:var(--mint)"><div><h3>${t('about.mint')}</h3><p>${t('about.mint.p')}</p></div><img src="${mintSrc('explain')}" alt="" width="120" height="138"></div>
   </section>`;
 }
 
@@ -339,8 +341,8 @@ function footer() {
   if (c.whatsapp) social.unshift(['whatsapp', t('foot.wa')]);
   $('#footer').innerHTML = `<div class="footer__in">
     <div><img src="${logoSrc()}" alt="${lang() === 'ar' ? 'كومنت أكاديمي' : 'Comnt Academy'}" width="150" height="40"><p style="margin-top:8px">${t('foot.tag')}</p></div>
-    <div class="row">${social.map(([k, n]) => `<a href="${k === 'whatsapp' ? waLink(t('foot.wa.msg')) : esc(c[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}
-      <button class="btn btn--sm" type="button" id="installBtn">${t('install')}</button></div>
+    <div class="row"><a href="${tourUrl()}">${t('tour.short')}</a>${social.map(([k, n]) => `<a href="${k === 'whatsapp' ? waLink(t('foot.wa.msg')) : esc(c[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}
+      <button class="btn btn--sm" type="button" id="installBtn">${t('install')}</button>${motionBtn('btn btn--sm btn--secondary')}</div>
     <p>© ${new Date().getFullYear()} Comnt Academy · ${t('foot.made')}</p>
   </div>`;
 }
@@ -377,6 +379,10 @@ document.addEventListener('click', e => {
     moreFact.i = ((moreFact.i ?? dayIndex()) + 1) % FACTS.length;
     const fct = FACTS[moreFact.i];
     $('#fact').textContent = L(fct); $('#factTag').textContent = L(CAT.subjects.find(s => s.id === fct.s));
+  }
+  if (e.target.closest('[data-motion-btn]')) {
+    const next = moving() ? 'off' : 'on';
+    document.documentElement.dataset.motion = next; prefs.motion = next; save(K_PREFS, prefs); footer(); route();
   }
   if (e.target.closest('#exportBtn')) exportData();
   if (e.target.closest('#installBtn, #installBtn2, #installBtn3')) install();
@@ -453,7 +459,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet'
 (async function boot() {
   applyLang(); applyTheme();
   try { [CAT, FACTS] = await Promise.all([getJSON('data/catalog.json'), getJSON('data/khamseena.json')]); }
-  catch { app.innerHTML = `<div class="empty"><img src="assets/mint/think.svg" alt="" width="120" height="199"><p>${t('empty')}</p></div>`; return; }
+  catch { app.innerHTML = `<div class="empty"><img src="${mintSrc('think')}" alt="" width="120" height="195"><p>${t('empty')}</p></div>`; return; }
   footer(); route();
   window.addEventListener('hashchange', route);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');

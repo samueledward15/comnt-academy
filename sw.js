@@ -1,9 +1,9 @@
 // Comnt Hub service worker: network-first for the site (always fresh), cache-first for fonts; works offline.
-const V = 'comnt-hub-v11';
-const SHELL = ['./', 'index.html', 'css/hub.css', 'js/app.js', 'js/art.js', 'manifest.webmanifest',
+const V = 'comnt-hub-v12';
+const SHELL = ['./', 'index.html', 'css/hub.css', 'js/app.js', 'js/art.js', 'js/brand.js', 'manifest.webmanifest',
   'data/catalog.json', 'data/khamseena.json',
   'assets/logo/comnt-logo-animated.svg', 'assets/logo/comnt-logo-arabic-color.svg', 'assets/logo/comnt-logo-arabic-reverse.svg', 'assets/logo/comnt-logo-animated-reverse.svg',
-  'assets/mint/wave.svg', 'assets/mint/tea.svg', 'assets/mint/think.svg', 'assets/mint/explain.svg',
+  ...['live', 'still'].flatMap(m => ['wave', 'tea', 'think', 'explain'].map(p => `assets/mint/${m}/${p}.svg`)),
   'icons/favicon.svg', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
