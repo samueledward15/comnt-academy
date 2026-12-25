@@ -1,6 +1,6 @@
 # Comnt Academy brand rules
 
-Version 1.0, 2026-12-24. Source: https://brand.comnt.samueledward.com (Arabic at /, English at /en/). Machine values: https://brand.comnt.samueledward.com/downloads/comnt-tokens.json
+Version 1.1, 2026-12-25. Source: https://brand.comnt.samueledward.com (Arabic at /, English at /en/). Machine values: https://brand.comnt.samueledward.com/downloads/comnt-tokens.json
 
 Comnt Academy (كومنت أكاديمي) is an Egyptian learning brand. The name is three words in one: Co (together), Mint (a small leaf that changes the whole glass) and Comment (ask, comment, help the person next to you).
 
@@ -70,7 +70,7 @@ Faces: happy: the start of a lesson and any ordinary moment; talk: while he expl
 Poses: tea: covers and intros; explain: opening a new idea; think: questions and practice; wow: a strange fact; gotit: the end of a lesson; trap: exam trap; wave: hello and goodbye.
 
 ## Drawings and icons
-Flat fills, one navy outline thickness, round ends, three or four colors, one moving part. The science must be right: arrows, orbits and organs included. Colored icons: 48 grid, 2.6 line, never under 32px, on a paper disc when the ground is strong. Line icons: 24 grid, 2.4 line, color of the text beside them. Do not mix both types in one row.
+Flat fills, one navy outline thickness, round ends, three or four colors, one moving part. The science must be right: arrows, orbits and organs included. Colored icons: 48 grid, 2.6 navy outline, 2 inner lines, two flat tones per color (the darker one on the lower right) and one small gloss at the top left, no gradients, never under 32px, on a paper disc when the ground is strong. Line icons: 24 grid, 2.4 line, color of the text beside them. Do not mix both types in one row.
 
 ## The leaf
 Our signature shape (mint leaf and speech bubble at once). Use it as a window, a speech bubble (six words at most), a cropped corner or a pattern. Tilt up to 15 degrees. Never flip, stretch or turn it into a generic bubble.

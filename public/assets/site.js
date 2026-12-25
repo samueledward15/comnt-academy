@@ -11,11 +11,13 @@
   });
   // mobile menu
   const m = $('.menu'), side = $('.side');
+  if (m) {
   const open = v => { side.classList.toggle('open', v); m.setAttribute('aria-expanded', v); m.textContent = v ? m.dataset.close : m.dataset.open; document.body.style.overflow = v ? 'hidden' : ''; };
   m.addEventListener('click', () => open(!side.classList.contains('open')));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('open')) { open(false); m.focus(); } });
   matchMedia('(min-width:961px)').addEventListener('change', () => open(false));
   const cur = $('.nav [aria-current]'); if (cur) side.scrollTop = Math.max(0, cur.offsetTop - innerHeight * .6); // keep the open page visible in a long menu
+  }
   // age switch: one poster, three levels
   $$('[data-ages]').forEach(g => g.addEventListener('change', e => { $('#' + g.dataset.ages).dataset.age = e.target.value; }));
   // ground picker: shows the right logo file for the ground
@@ -54,6 +56,7 @@
       s.animate([{ transform: 'scale(0)' }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 40}px) rotate(${Math.random() * 200 - 100}deg) scale(1)`, offset: .45 }, { transform: `translate(${Math.cos(a) * d * 1.15}px,${Math.sin(a) * d + 150}px) rotate(${Math.random() * 400 - 200}deg) scale(.5)`, opacity: 0 }], { duration: 1000 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => s.remove();
     }
   };
+  window.comnt = { burst, moving, put, face: faceSrc, logo: logoSrc };
   // home: comments type themselves once through, then wait for a tap
   const talk = $('.talk');
   if (talk) {

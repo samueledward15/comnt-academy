@@ -248,11 +248,12 @@ def typography():
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'stage2.py')).read(),'stage2.py','exec'))  # stage 2 pages share these helpers
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'stage3.py')).read(),'stage3.py','exec'))
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'stage4.py')).read(),'stage4.py','exec'))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tour.py')).read(),'tour.py','exec'))
 BODY=dict(strategy=strategy,voice=voice,logo=logo,colors=colors,typography=typography,mint=mintpage,illustration=illus,icons=icons,leaf=leafpage,motion=motion,social=socialpage,video=videopage,print=printpage,apps=appspage,subjects=subjectspage,files=filespage,check=checkpage,ai=aipage,log=logpage)
 def shell(k,title,desc,main):
     path=k+'/' if k else ''; other=('/en/' if LANG=='ar' else '/')+path
     lk=lambda p:f'<a href="{u(p[0])}"{" aria-current=page" if p[0]==k else ""}>{T(p[1],p[2])}</a>'
-    nav=f'<a href="{u("")}"{" aria-current=page" if not k else ""}>{T("الرئيسية","Home")}</a><small>{T("الأساس","The basics")}</small>'+''.join(map(lk,PAGES[:5]))+f'<small>{T("الشخصية","The character")}</small>'+''.join(map(lk,PAGES[5:10]))+f'<small>{T("التطبيق","In use")}</small>'+''.join(map(lk,PAGES[10:15]))+f'<small>{T("الأدوات","Tools")}</small>'+''.join(map(lk,PAGES[15:]))
+    nav=f'<a href="{u("")}"{" aria-current=page" if not k else ""}>{T("الرئيسية","Home")}</a><a href="{u("tour")}">{T("الجولة","The tour")}</a><small>{T("الأساس","The basics")}</small>'+''.join(map(lk,PAGES[:5]))+f'<small>{T("الشخصية","The character")}</small>'+''.join(map(lk,PAGES[5:10]))+f'<small>{T("التطبيق","In use")}</small>'+''.join(map(lk,PAGES[10:15]))+f'<small>{T("الأدوات","Tools")}</small>'+''.join(map(lk,PAGES[15:]))
     lg=T('comnt-arabic-color','comnt-primary-color'); full=f'{title} | '+T('هوية كومنت أكاديمي','Comnt Academy brand guidelines') if k else T('هوية كومنت أكاديمي: المرجع الرسمي','Comnt Academy brand guidelines')
     return f'''<!doctype html>
 <html lang="{LANG}" dir="{T('rtl','ltr')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{full}</title><meta name="description" content="{escape(desc)}"><meta name="theme-color" content="#FFFBF3">
@@ -308,6 +309,7 @@ def build():
             nx=(PAGES+[('','الرئيسية','Home')])[i+1]
             m=f'<header class="cover cover--{c}"><div class="cover__art">{art(k)}</div><h1>{T(a,e)}</h1></header><div class="intro"><p>{intro}</p>{toc}</div>'+''.join(sec(n,*s) for n,s in enumerate(secs,1))+f'<a class="nextpage" href="{u(nx[0])}"><span><small>{T("اللي بعده","Next") if nx[0] else T("ارجع","Back to")}</small>{T(nx[1],nx[2])}</span></a>'
             write(f'{root}/{k}/index.html',shell(k,T(a,e),T(da,de),m))
+        write(f'{root}/tour/index.html',tourpage())
     LANG='ar'; d=P+'/downloads'; os.makedirs(d,exist_ok=True)
     write(d+'/comnt-tokens.css','/* Comnt Academy colors and type. brand.comnt.samueledward.com */\n:root {\n'+''.join(f'  --comnt-{k}: {h};\n' for k,h in H.items())+'  /* inside icons and drawings only */\n'+''.join(f'  --comnt-draw-{k}: {h};\n' for k,h,*_ in DRAW)+'  --comnt-font-poster: "Lalezar", "Baloo Bhaijaan 2", sans-serif;\n  --comnt-font-brand: "Baloo Bhaijaan 2", "DM Sans", sans-serif;\n  --comnt-font-body: "DM Sans", "IBM Plex Sans Arabic", sans-serif;\n  --comnt-radius: 28px;\n  --comnt-outline: 3px solid var(--comnt-navy);\n}\n')
     write(d+'/comnt-tokens.json',json.dumps({'version':ver(),'colors':{k:{'hex':h,'rgb':rgb(h),'cmyk':cmyk(h),'name':{'ar':a,'en':e},'use':{'ar':ra,'en':re_}} for k,h,a,e,t,ra,re_ in COL},'drawing':{k:{'hex':h,'name':{'ar':a,'en':e},'use':{'ar':d_,'en':de}} for k,h,a,e,d_,de in DRAW},'fonts':{'poster':'Lalezar','headline':'Baloo Bhaijaan 2','arabic':'IBM Plex Sans Arabic','latin':'DM Sans'},'ages':{'6-11':{'body':'20-22px','maxWords':25,'outline':'4px','radius':'44px'},'12-18':{'body':'17-18px','maxWords':60,'outline':'3px','radius':'28px'},'18+':{'body':'16-17px','maxWords':120,'outline':'2px','radius':'16px'}}},ensure_ascii=False,indent=2))
@@ -316,6 +318,6 @@ def build():
         for f in sorted(glob.glob(P+'/assets/logo/*.*')): z.write(f,('SVG/' if f.endswith('svg') else 'PNG/')+os.path.basename(f))
     tools_out()
     write(P+'/404.html',shell('','404',T('الصفحة مش موجودة','Page not found'),f'<div class="hero" style="min-height:60vh"><div><h1>مفيش صفحة هنا.</h1><p class="l">العنوان اتغيّر أو اتكتب غلط. ارجع للرئيسية واختار القسم.</p><a class="btn btn--go" href="/">الرئيسية</a></div>{mint("think","",style="max-height:420px;width:auto;margin-inline:auto")}</div>'))
-    write(P+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{l}{k}</loc></url>' for l in('/','/en/') for k in['']+[p[0]+'/' for p in PAGES])+'</urlset>')
+    write(P+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{l}{k}</loc></url>' for l in('/','/en/') for k in['','tour/']+[p[0]+'/' for p in PAGES])+'</urlset>')
     write(P+'/robots.txt',f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 if __name__=='__main__': build(); print('built')
