@@ -1,6 +1,6 @@
 # Comnt Academy brand rules
 
-Version 1.1, 2026-12-25. Source: https://brand.comnt.samueledward.com (Arabic at /, English at /en/). Machine values: https://brand.comnt.samueledward.com/downloads/comnt-tokens.json
+Version 1.2, 2026-12-25. Source: https://brand.comnt.samueledward.com (Arabic at /, English at /en/). Machine values: https://brand.comnt.samueledward.com/downloads/comnt-tokens.json
 
 Comnt Academy (كومنت أكاديمي) is an Egyptian learning brand. The name is three words in one: Co (together), Mint (a small leaf that changes the whole glass) and Comment (ask, comment, help the person next to you).
 
