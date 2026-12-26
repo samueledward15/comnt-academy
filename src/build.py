@@ -5,7 +5,7 @@ import logos, art as A
 P='public'; LANG='ar'; SITE='https://brand.comnt.samueledward.com'
 def T(ar,en): return ar if LANG=='ar' else en
 def u(p): return ('/' if LANG=='ar' else '/en/')+(p+'/' if p else '')
-VER=hashlib.sha1(b''.join(open(f,'rb').read() for f in(P+'/assets/site.css',P+'/assets/site.js'))).hexdigest()[:8]
+VER=hashlib.sha1(b''.join(open(f,'rb').read() for f in(P+'/assets/site.css',P+'/assets/site.js',P+'/assets/v2.css',P+'/assets/v2.js'))).hexdigest()[:8]
 
 # ---------- color data ----------
 COL=[ # key, hex, ar, en, ground class text color, role ar, role en
@@ -267,6 +267,7 @@ def shell(k,title,desc,main):
 <main id="main" tabindex="-1"><div class="wrap">{main}</div></main>
 <footer class="foot"><div class="wrap"><span>{T('اللوجو ودكتور نعناع ملك كومنت أكاديمي.','The logo and Dr. Mint belong to Comnt Academy.')}</span><a href="https://comnt.samueledward.com/">{T('روح لموقع كومنت','Go to Comnt')}</a></div></footer>
 <div class="toast" role="status" data-ok="{T('اتنسخ','Copied')}" data-son="{T('شغّل الحركة','Turn motion on')}" data-soff="{T('وقّف الحركة','Turn motion off')}" data-got="{T('نزلت','Downloaded')}" data-fail="{T('الصورة منزلتش. جرّب تاني، أو نزّل SVG.','The picture didn’t download. Try again, or get the SVG.')}" data-no="{T('المتصفح منع النسخ. حدّد الكود وانسخه بإيدك.','Your browser blocked copying. Select the code and copy it.')}"></div></body></html>'''
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'stage5.py')).read(),'stage5.py','exec'))  # the v2 look: replaces shell(), sec() and home()
 def write(p,s):
     if p.endswith('html'): s=re.sub(r'(\d+–\d+(?:px)?|Xournal\+\+)','\u2066\\1\u2069',s)  # keep ranges in order inside Arabic
     os.makedirs(os.path.dirname(p) or '.',exist_ok=True); open(p,'w').write(s)
@@ -305,9 +306,7 @@ def build():
         write(root+'/index.html',shell('',T('الرئيسية','Home'),T('المرجع الرسمي لهوية كومنت أكاديمي: اللوجو، الألوان، الخطوط، الصوت، وملفات التحميل.','The official Comnt Academy brand guidelines: logo, colors, fonts, voice and downloads.'),home()))
         for i,(k,a,e,da,de,c) in enumerate(PAGES):
             intro,secs=BODY[k]()
-            toc=f'<nav class="toc" aria-label="{T("في الصفحة دي","On this page")}">'+''.join(f'<a href="#{s[0]}"><b class="ltr">{n}.0</b>{s[1]}</a>' for n,s in enumerate(secs,1))+'</nav>'
-            nx=(PAGES+[('','الرئيسية','Home')])[i+1]
-            m=f'<header class="cover cover--{c}"><div class="cover__art">{art(k)}</div><h1>{T(a,e)}</h1></header><div class="intro"><p>{intro}</p>{toc}</div>'+''.join(sec(n,*s) for n,s in enumerate(secs,1))+f'<a class="nextpage" href="{u(nx[0])}"><span><small>{T("اللي بعده","Next") if nx[0] else T("ارجع","Back to")}</small>{T(nx[1],nx[2])}</span></a>'
+            m=page(i,intro,secs)
             write(f'{root}/{k}/index.html',shell(k,T(a,e),T(da,de),m))
         write(f'{root}/tour/index.html',tourpage())
     LANG='ar'; d=P+'/downloads'; os.makedirs(d,exist_ok=True)

@@ -19,3 +19,5 @@ The site at https://brand.comnt.samueledward.com. Arabic at `/`, English at `/en
 - `public/downloads/` is generated: tokens, palette and the logo pack.
 
 Rules: no emoji or typed symbols, no gradients or shadows, text on mint is always navy, never green on green (on mint use navy or paper), and salmon is for alerts only (never in icons, drawings, covers or panels).
+
+- `src/stage5.py` + `public/assets/v2.css` + `v2.js`: the site's frame since 1.3 (top menu, covers, leaf-edge bands, footer) and the home page tour. It loads last and replaces `shell()`, `sec()` and `home()` from the older files; `/tour/` keeps its own frame.

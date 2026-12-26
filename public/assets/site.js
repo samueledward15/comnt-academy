@@ -11,7 +11,7 @@
   });
   // mobile menu
   const m = $('.menu'), side = $('.side');
-  if (m) {
+  if (m && side) {
   const open = v => { side.classList.toggle('open', v); m.setAttribute('aria-expanded', v); m.textContent = v ? m.dataset.close : m.dataset.open; document.body.style.overflow = v ? 'hidden' : ''; };
   m.addEventListener('click', () => open(!side.classList.contains('open')));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('open')) { open(false); m.focus(); } });

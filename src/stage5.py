@@ -1,0 +1,73 @@
+"""Stage 5: the site's own look (v2 shell, full-bleed covers and bands) and the home page as a guided tour of the identity.
+Loaded last by build.py, so shell(), sec() and home() here replace the earlier ones. Styles: public/assets/v2.css, code: public/assets/v2.js."""
+ICO=dict(strategy='target',voice='loudspeaker',logo='plant',colors='flower',typography='pencil',mint='tea',illustration='plane',icons='blocks',leaf='heart',motion='rocket',social='phone',video='video',print='books',apps='games',subjects='flask',files='folder',check='review',ai='brain',log='trophy')
+GROUPS=[('الأساس','The basics',PAGES[:5]),('الشخصية','The character',PAGES[5:10]),('التطبيق','In use',PAGES[10:15]),('الأدوات','Tools',PAGES[15:])]
+def pic(k): return LEAF('#7BB526','class="ci-spot"','#22375C') if k=='leaf' else ICONS['spot'][ICO[k]]
+BANDS=['paper','mintcream','paper','cream']
+def sec(n,id,title,lead,body):
+    return f'<section class="sec band on-{BANDS[(n-1)%4]}" id="{id}"><div class="wrap"><h2 class="sec__h"><span class="lnum" aria-hidden="true">{LEAF("#7BB526")}<b>{n}</b></span>{title}</h2>'+(f'<p class="lead">{lead}</p>' if lead else '<div style="height:26px"></div>')+body+'</div></section>'
+def page(i,intro,secs):
+    k,a,e,da,de,c=PAGES[i]
+    toc=f'<nav class="toc" aria-label="{T("في الصفحة دي","On this page")}"><div>'+''.join(f'<a href="#{s[0]}">{s[1]}</a>' for s in secs)+'</div></nav>'
+    nx=PAGES[i+1] if i+1<len(PAGES) else None
+    end=f'<a class="nx cover cover--{nx[5]}" href="{u(nx[0])}"><div class="cover__art" aria-hidden="true">{art(nx[0])}</div><span><small>{T("اللي بعده","Next")}</small><b>{T(nx[1],nx[2])}</b></span></a>' if nx else f'<a class="nx cover cover--mint" href="{u("")}"><span><small>{T("خلصت اللفة","That’s the whole tour")}</small><b>{T("ارجع الرئيسية","Back to home")}</b></span></a>'
+    return f'<header class="cover cover--{c} cover--{k}"><div class="cover__art" aria-hidden="true">{art(k)}</div><h1>{T(a,e)}</h1></header><div class="intro band on-paper"><div class="wrap"><p>{intro}</p></div></div>{toc}'+''.join(sec(n,*s) for n,s in enumerate(secs,1))+end
+
+# ---------- home: the guided tour ----------
+def chap(id,ground,say,mood,body,cls=''):
+    return f'<section class="ch on-{ground} {cls}" id="{id}" data-say="{escape(say,quote=True)}" data-mood="{mood}">{body}</section>'
+def head(t,p,links):
+    return f'<div class="ch__h"><h2>{t}</h2><p>{p}</p><div class="acts">'+''.join(f'<a class="btn" href="{u(k)}">{l}</a>' for k,l in links)+'</div></div>'
+def home():
+    bg=''.join(LEAF(c,f'style="width:{w}cqw;left:{x}%;top:{y}%;transform:rotate({r}deg);animation-delay:-{i}s"') for i,(x,y,w,r,c) in enumerate([(2,6,11,-18,'#FFFBF3'),(27,14,4,20,'#22375C'),(35,78,7,-12,'#AECBEA'),(93,3,8,24,'#22375C'),(90,76,13,-8,'#AECBEA'),(16,-7,6,30,'#F3EAD7')]))
+    msgs=json.dumps([[T(a,e),f] for a,e,f in MSG],ensure_ascii=False).replace('"','&quot;')
+    hero=f'''<div class="talk" data-msgs="{msgs}" aria-label="{T('كومنت بتتكتب','A comment being typed')}"><div class="talk__bg" aria-hidden="true">{bg}</div>
+<button class="talk__b" type="button" aria-label="{T('كومنت تاني','Another comment')}"><svg viewBox="0 7 102 96" aria-hidden="true"><g fill="#FFFBF3" stroke="#22375C" stroke-width=".7" stroke-linejoin="round"><path d="{logos.TAIL}"/><path d="{logos.LEAF}"/></g><path d="{logos.TAIL}" fill="#FFFBF3"/></svg><span class="talk__in">{dots('#22375C')}<span class="talk__m" dir="auto">{T(*MSG[0][:2])}</span></span></button>{face('happy','','class="talk__face"')}</div>
+<div class="under"><div class="wrap"><div><h1>{T('هوية كومنت أكاديمي','The Comnt Academy identity')}</h1><p>{T('شكلنا، وكلامنا، وملفاتنا، في مكان واحد. تعالى لفّة، أو روح على طول للي محتاجه.','How we look, how we talk, and every file, in one place. Take the tour, or go straight to what you need.')}</p></div><div class="acts"><button class="btn btn--go btn--navy js" type="button" data-guide>{T('ابدأ الجولة','Start the tour')}</button><a class="btn btn--go" href="{u('files')}">{T('حمّل الملفات','Get the files')}</a><button class="btn btn--go motion-btn only-off" type="button">{T('شغّل الحركة','Turn motion on')}</button></div></div></div>'''
+    s=chap('hello','mint','','happy',hero,'ch--hero solo')
+    lw='arabic' if LANG=='ar' else 'primary'
+    s+=chap('c-logo','cream',T('من بعيد ورقة نعناع. قرّب، هتلاقي حد بيكتبلك كومنت.','From afar, a mint leaf. Up close, someone is typing you a comment.'),'wink',f'''<div class="pinned"><div class="lg lg--{lw}">
+<img src="/assets/logo/comnt-{lw}-color.svg" alt="{T('لوجو كومنت','The Comnt logo')}"><div class="lg__l" aria-hidden="true">{LEAF('#7BB526','','#FFFBF3')}</div></div>
+<div class="lg__t"><p>{T('ورقة نعناع','A mint leaf')}</p><p>{T('بتكتب كومنت','typing a comment')}</p><p>{T('وده إحنا','and that’s us')}</p></div>
+<div class="acts"><a class="btn" href="{u('logo')}">{T('قواعد اللوجو','Logo rules')}</a><a class="btn" href="/downloads/comnt-logo-pack.zip" download>{T('حمّل اللوجوهات','Get the logos')}</a></div></div>''','ch--logo')
+    W=dict(mint=3.2,paper=1.7,navy=2.1,sky=1.6,cream=1.4,cinnamon=.8,salmon=.36); W['mint-deep']=1.2; W['mint-cream']=1.4
+    s+=chap('c-colors','paper',T('دوس على أي لون يتنسخ. عرض الشريط على قد ما بنستخدمه.','Tap a color to copy it. Each stripe is as wide as we use it.'),'starry',head(T('تسعة ألوان من كوباية واحدة','Nine colors from one glass'),T('النعناع بيقود، والكحلي بيكتب، والباقي بيساعد.','Mint leads, navy writes, the rest help.'),[('colors',T('كل الألوان','All the colors'))])+'<div class="stripes">'+''.join(f'<button type="button" class="sw" style="--c:{h};--i:{H[tc]};--w:{W[k]};--n:{i}" data-hex="{h}" aria-label="{T(a,e)} {h}"><span data-copy="{h}"><b>{T(a,e)}</b><i class="ltr">{h}</i></span></button>' for i,(k,h,a,e,tc,*_) in enumerate(COL))+'</div>','ch--colors')
+    rows=[('400 1em/1.15 var(--poster)',T('شاي في الخمسينة','شاي في الخمسينة'),'Lalezar'),('800 1em/1.15 var(--brand)',T('نفهمها Together','Together نفهمها'),'Baloo Bhaijaan 2'),('500 1em/1.25 "IBM Plex Sans Arabic"','خلّينا نجرّبها سوا','IBM Plex Sans Arabic'),('700 1em/1.15 "DM Sans"','F = m a = 20 N','DM Sans')]
+    s+=chap('c-type','sky',T('أربع خطوط، وكل واحد ليه شغلانة.','Four fonts, one job each.'),'talk',head(T('العربي والإنجليزي بنفس القوة','Arabic and English, equally loud'),T('أربع خطوط مجانية، وواقفين جنب بعض من غير ما حد يعلي صوته على التاني.','Four free fonts that stand side by side without one shouting over the other.'),[('typography',T('جرّب الخطوط','Try the fonts'))])+'<div class="kin" aria-hidden="true">'+''.join(f'<p style="font:{f}" data-n="{i}"><span>{(x+" <em></em> ")*4}</span></p>' for i,(f,x,n) in enumerate(rows))+'</div>','ch--type')
+    fb=''.join(f'<button type="button" data-f="{n}" data-t="{T(d,de)}" aria-label="{T(a,e)}" aria-pressed="{"true" if i==0 else "false"}"><img src="/assets/mint/still/{n}.svg" alt="" loading="lazy"><span>{T(a,e)}</span></button>' for i,(n,a,e,d,de) in enumerate(FACES))
+    s+=chap('c-mint','mintcream',T('ده أنا! دوس على أي وش.','That’s me! Tap any face.'),'laugh',f'''<div class="wrap mt"><div class="mt__f">{face('laugh',T('دكتور نعناع','Dr. Mint'))}</div><div>{head(T('دكتور نعناع','Dr. Mint'),T('أستاذ بيحب الشاي بالنعناع، وعنده وش لكل موقف.','A professor who loves mint tea, with a face for every moment.'),[('mint',T('اتعرّف عليه','Meet him'))])}<div class="mt__b">{fb}</div><p class="mt__d" role="status">{T(*FACES[2][3:5])}</p></div></div>''','ch--mint solo')
+    nm=list(ICONS['spot']); third=len(nm)//3
+    mq=''.join(f'<div class="mq__r" style="--d:{d}s"><div>'+(''.join(f'<span>{ICONS["spot"][n]}</span>' for n in nm[i*third:(i+1)*third])*2)+'</div></div>' for i,d in enumerate((70,90,78)))
+    s+=chap('c-icons','navy',T(f'{len(nm)} أيقونة ملوّنة، مرسومين بإيدينا. مفيش إيموجي.',f'{len(nm)} colored icons, all drawn by us. No emoji.'),'wow',head(T('أيقونة لكل فكرة','An icon for every idea'),T('من القلب للصاروخ. دوس على أي واحدة في المكتبة وكودها يتنسخ.','From hearts to rockets. Tap one in the library to copy its code.'),[('icons',T('افتح المكتبة','Open the library')),('motion',T('الحركة','Motion'))])+f'<div class="mq" aria-hidden="true">{mq}</div>','ch--icons')
+    lens=re.search(r'<div class="lens on-cream">(.*?</svg>)</div><div class="cap">(<div class="seg".*?</label></div>)',leafpage()[1][0][3] if len(leafpage()[1][0])>3 else ''.join(x[3] for x in leafpage()[1]),re.S)
+    if not lens: lens=re.search(r'<div class="lens on-cream">(.*?</svg>)</div><div class="cap">(<div class="seg".*?</label></div>)',''.join(x[3] for x in leafpage()[1]),re.S)
+    s+=chap('c-leaf','cream',T('الورقة شبّاك. غيّر المشهد وبص منها.','The leaf is a window. Change the scene and look through.'),'think',f'<div class="wrap lf2"><div>{head(T("بُص من الورقة","Look through the leaf"),T("نفس ورقة اللوجو بتبقى شبّاك على الدرس، وفقاعة كلام، وباترن.","The logo leaf becomes a window onto the lesson, a speech bubble and a pattern."),[("leaf",T("الورقة","The leaf")),("illustration",T("الرسومات","Illustration"))])}<div class="lf2__s">{lens[2]}</div></div><div class="lens">{lens[1]}</div></div>','ch--leaf')
+    works=[(t_storyq if 0 else t_question,'social'),(t_thumb1,'video'),(t_fact,'social'),(t_cert,'print'),(t_storyl,'social'),(t_thumb2,'video'),(t_card1,'print'),(t_lesson,'social')]
+    s+=chap('c-use','mint',T('غيّر الكلام ونزّل التصميم من هنا على طول.','Change the words and download the design right here.'),'happy',head(T('وده شكلها في الشغل','And here it is at work'),T('26 قالب بتكتب عليهم وتنزّلهم: بوستات، وأغلفة فيديو، وشهادات.','26 templates you type into and download: posts, thumbnails and certificates.'),[('social',T('السوشيال','Social')),('video',T('الفيديو','Video')),('print',T('المطبوعات','Print')),('apps',T('التطبيقات','Apps'))])+'<div class="rail" tabindex="0" role="group" aria-label="'+T('أمثلة من التصميمات','Design examples')+'">'+''.join(f'<a href="{u(k)}" style="--r:{r}deg" tabindex="-1">{f().svg()}</a>' for (f,k),r in zip(works,(-2,1.5,2,-1.5,2,-2,1.5,-1)))+'</div>','ch--use')
+    s+=chap('c-ages','paper',T('غيّر السن وشوف الإجابة بتكبر إزاي.','Change the age and watch the answer grow.'),'talk',f'<div class="wrap agebox"><div>{head(T("بتكبر معاك","It grows with you"),T("السؤال واحد من ابتدائي لحد الجامعة. اللي بيتغير هو الإجابة وشكلها.","The question is the same from primary school to university. What changes is the answer and how it looks."),[("strategy",T("الأعمار والمواد","Ages and subjects"))])}{ages("p1")}</div>{poster("p1")}</div>','ch--ages solo')
+    dr=''.join(f'<div class="dir__g"><h3>{T(a,e)}</h3>'+''.join(f'<a class="dir__r" href="{u(p[0])}"><span class="dir__i">{pic(p[0])}</span><b>{T(p[1],p[2])}</b><span class="dir__d">{T(p[3],p[4])}</span></a>' for p in g)+'</div>' for a,e,g in GROUPS)
+    s+=chap('c-all','cream',T('خلصنا اللفة! اختار مكانك من هنا.','That’s the tour! Pick your next stop here.'),'starry',f'<div class="wrap">{head(T("كل حاجة من هنا","Everything, from here"),T("19 صفحة. وعايز تعرف كومنت نفسها بتقدّم إيه؟ فيه جولة تانية لوحدها.","19 pages. Want to know what Comnt itself offers? That has its own tour."),[("tour",T("اتعرّف على كومنت","Meet Comnt"))])}<div class="dir">{dr}</div></div>','ch--all')
+    n=s.count('data-say=')
+    return s+f'<div class="gd" hidden role="region" aria-label="{T("الجولة","The tour")}"><img alt="" class="gd__f" src="/assets/mint/still/happy.svg"><p role="status"></p><span class="gd__p" aria-hidden="true">'+'<i></i>'*(n-1)+f'</span><button class="btn" type="button" data-gp>{T("اللي قبله","Back")}</button><button class="btn btn--m" type="button" data-gn data-end="{T("خلصت","Done")}">{T("اللي بعده","Next")}</button><button class="gd__x" type="button" data-gx aria-label="{T("اقفل الجولة","Close the tour")}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+
+_shell1=shell
+_tour1=tourpage
+def tourpage():  # the tour page keeps its own frame, built from the first shell
+    global shell
+    new,shell=shell,_shell1
+    try: return _tour1()
+    finally: shell=new
+def shell(k,title,desc,main):
+    h=_shell1(k,title,desc,main); path=k+'/' if k else ''; other=('/en/' if LANG=='ar' else '/')+path
+    if k=='404': other='/en/'
+    lg=T('comnt-arabic-color','comnt-primary-color')
+    cur=lambda p:' aria-current=page' if p[0]==k else ''
+    lk=lambda p:f'<a href="{u(p[0])}"{cur(p)}><span>{pic(p[0])}</span><b>{T(p[1],p[2])}</b><small>{T(p[3],p[4])}</small></a>'
+    menu=''.join(f'<div class="mg"><button type="button" aria-expanded="false" class="{"is-in" if any(p[0]==k for p in g) else ""}">{T(a,e)}</button><div class="mg__p"><div class="wrap">{"".join(map(lk,g))}</div></div></div>' for a,e,g in GROUPS)
+    bar=f'''<header class="bar"><a class="bar__l" href="{u('')}">{img(lg,T('كومنت: الرئيسية','Comnt: home'))}</a><nav class="bar__n" id="nav" aria-label="{T('الأقسام','Sections')}">{menu}<a class="bar__t" href="{u('tour')}">{T('اتعرّف على كومنت','Meet Comnt')}</a></nav><div class="bar__e"><button class="motion motion-btn" type="button">{T('الحركة','Motion')}</button><a class="lang" href="{other}" lang="{T('en','ar')}" hreflang="{T('en','ar')}">{T('English','عربي')}</a><button class="btn bar__m" type="button" aria-expanded="false" aria-controls="nav" data-open="{T('القايمة','Menu')}" data-close="{T('اقفل','Close')}">{T('القايمة','Menu')}</button></div></header>'''
+    idx='' if not k else '<div class="ft__i">'+''.join(f'<div><h3>{T(a,e)}</h3>'+''.join(f'<a href="{u(p[0])}">{T(p[1],p[2])}</a>' for p in g)+'</div>' for a,e,g in GROUPS)+'</div>'
+    ft=f'''<footer class="ft"><div class="wrap">{idx}<p class="ft__s">{T('ورقة صغيرة.. أثر كبير.','Small leaf. Big flavor.')}</p><div class="ft__b"><span>{T('اللوجو ودكتور نعناع ملك كومنت أكاديمي.','The logo and Dr. Mint belong to Comnt Academy.')}</span><a href="{u('log')}">{T('الإصدار','Version')} {ver()}</a><a href="https://comnt.samueledward.com/">{T('روح لموقع كومنت','Go to Comnt')}</a></div></div></footer>'''
+    a=h.index('<header class="top">'); b=h.index('<main id="main"'); h=h[:a]+bar+h[b:]
+    a=h.index('<footer class="foot">'); b=h.index('<div class="toast"'); h=h[:a]+ft+h[b:]
+    if k!='404': h=h.replace('<main id="main" tabindex="-1"><div class="wrap">','<main id="main" tabindex="-1">',1).replace('</div></main>','</main>',1)
+    return h.replace(f'<link rel="stylesheet" href="/assets/site.css?v={VER}">',f'<link rel="stylesheet" href="/assets/site.css?v={VER}"><link rel="stylesheet" href="/assets/v2.css?v={VER}">',1).replace(f'<script src="/assets/site.js?v={VER}" defer></script>',f'<script src="/assets/site.js?v={VER}" defer></script><script src="/assets/v2.js?v={VER}" defer></script>',1).replace('<body>',f'<body class="p-{k or "home"}">',1)
